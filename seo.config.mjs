@@ -74,6 +74,14 @@ export default {
       description: 'A ledger on the phone and on WhatsApp that follows every kilogram and every naira, ranks each leak in naira and sends the owner a summary every night at 9pm.',
       offers: { '@type': 'Offer', name: 'Leak diagnostic', price: '100000', priceCurrency: 'NGN', description: 'Credited in full toward setup within 30 days' },
     },
+    odiwan: {
+      '@type': 'SoftwareApplication', '@id': '/odiwan.html#app', name: 'oDiwan', url: '/odiwan.html',
+      applicationCategory: 'BusinessApplication', operatingSystem: 'Windows, macOS, Android, iOS (installable web app)',
+      inLanguage: ['en', 'fr'], brand: { '@type': 'Brand', name: 'Kwatasoft' }, publisher: { '@id': '#org' }, provider: { '@id': '/#studio' },
+      areaServed: [{ '@type': 'Country', name: 'Cameroon' }, { '@type': 'Country', name: 'Nigeria' }],
+      description: 'Estate stewardship system for owners of hotels, malls, commercial buildings, apartments, schools, land, vehicles and homes: one register and ledger, role-based access, receipts and an unchangeable history, in English and French, with FCFA and naira. Installs as an app on computers and phones, opens offline and is backed up nightly, encrypted.',
+      screenshot: '/art/odiwan-dash-en-1600.webp',
+    },
     obiverse: {
       '@type': 'MobileApplication', '@id': '/app.html#app', name: 'Obiverse', url: '/app.html',
       operatingSystem: 'iOS, Android', applicationCategory: 'FinanceApplication',
@@ -152,6 +160,34 @@ export default {
         ['Why not just tell me the price?', 'Because the price only makes sense next to the leak. The diagnostic tells you what the leak costs you each month. Then we give you two options, out loud, and you choose.'],
       )],
       image: '/art/og/flowledger.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'FlowLedger: know where every kilogram and every naira went. Leak diagnostic ₦100,000',
+    },
+    {
+      path: '/odiwan.html', query: 'property management software for hotels malls and apartments', title: 'oDiwan: Property Management Software for Owners',
+      ogTitle: 'oDiwan: everything you own, in one register',
+      description: 'oDiwan keeps your hotel, mall, offices, apartments, school, land and vehicles in one register: who owes, what is broken, what is due. English and French, FCFA and naira.',
+      entities: ['odiwan', 'studio'], crumbs: [home, { name: 'oDiwan' }], priority: '0.9',
+      lang: 'en', alternates: { en: '/odiwan.html', fr: '/fr/odiwan.html', 'x-default': '/odiwan.html' },
+      graph: [faq(
+        ['Does it work without internet?', 'It opens and shows the last saved copy of your dashboard, receipts and histories, marked as such. New entries need a connection: a payment is real only once the server has it. Entries made offline and sent when the connection returns are coming next.'],
+        ['Where is my data kept?', 'On your own private server, not shared with other clients. Every night a copy of every record and document goes to a second provider, encrypted with a passphrase you hold. And the owner can download the whole estate at any time.'],
+        ['Is it in French?', 'Yes. The dashboard, the back-office and the receipts are in French and English, and each person chooses their own.'],
+        ['Can it take Mobile Money?', 'Payments by Mobile Money, cash or bank transfer are recorded with their transaction reference and who collected them, and each one gets a receipt. Automatic matching against Mobile Money and bank statements is coming next.'],
+      )],
+      image: '/art/og/odiwan.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'oDiwan: everything you own, in one register. The dashboard of a demo estate in FCFA',
+    },
+    {
+      path: '/fr/odiwan.html', query: 'logiciel de gestion immobilière cameroun', title: 'oDiwan : logiciel de gestion immobilière et patrimoine',
+      ogTitle: 'oDiwan : tout ce que vous possédez, dans un seul registre',
+      description: 'oDiwan réunit hôtel, centre commercial, bureaux, appartements, école, terrains et véhicules dans un seul registre : impayés, pannes, échéances. En français, en FCFA.',
+      entities: ['odiwan', 'studio'], crumbs: [home, { name: 'oDiwan' }], priority: '0.8',
+      lang: 'fr', alternates: { en: '/odiwan.html', fr: '/fr/odiwan.html', 'x-default': '/odiwan.html' },
+      graph: [faq(
+        ['Est-ce que ça marche sans Internet ?', 'oDiwan s’ouvre et affiche la dernière copie enregistrée de votre tableau de bord, de vos reçus et de vos historiques, indiquée comme telle. Les nouvelles saisies demandent une connexion : un paiement n’existe qu’une fois reçu par le serveur. La saisie hors ligne, envoyée au retour de la connexion, arrive bientôt.'],
+        ['Où sont gardées mes données ?', 'Sur votre propre serveur privé, jamais partagé avec d’autres clients. Chaque nuit, une copie de chaque enregistrement et de chaque document part chez un second fournisseur, chiffrée avec une phrase secrète que vous détenez. Et le propriétaire peut télécharger tout son patrimoine à tout moment.'],
+        ['C’est en français ?', 'Oui. Le tableau de bord, l’espace de gestion et les reçus sont en français et en anglais, et chacun choisit sa langue.'],
+        ['Et le Mobile Money ?', 'Les paiements par Mobile Money, en espèces ou par virement sont enregistrés avec la référence de transaction et le nom de qui a encaissé, et chacun reçoit son reçu. Le rapprochement automatique avec les relevés Mobile Money et bancaires arrive bientôt.'],
+      )],
+      image: '/art/og/odiwan-fr.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'oDiwan : tout ce que vous possédez, dans un seul registre. Le tableau de bord d’un domaine de démonstration en FCFA',
     },
     {
       path: '/website-design.html', query: 'website design for businesses in nigeria', title: 'Website Design for Businesses in Nigeria, Live in 7 Days',
@@ -320,10 +356,10 @@ export default {
   ],
 
   llms: {
-    summary: 'OBIVERSE (Obiverse LLC, home of Kwatasoft) builds systems that stop the leak for Africa\'s builders: FlowLedger, a stock, sales, debts and bank ledger on the phone and WhatsApp for manufacturers and distributors in Nigeria, which ranks every leak in naira and starts with a ₦100,000 leak diagnostic; and business websites for businesses anywhere, live in 7 days, from ₦400,000 in Nigeria or $1,000 elsewhere. It also makes its own apps: BeeWallet (a self-custody Bitcoin wallet), Obiverse (identity with a Lightning wallet inside), Ngumba (an offline scanner and invoice app) and oSalah (prayer times, Qibla and Quran), on the App Store and Google Play, and for Android from Obiverse Apps, its own store: install once, then every app installs and updates with a tap, each file checked against its signature.',
+    summary: 'OBIVERSE (Obiverse LLC, home of Kwatasoft) builds systems that stop the leak for Africa\'s builders: FlowLedger, a stock, sales, debts and bank ledger on the phone and WhatsApp for manufacturers and distributors in Nigeria, which ranks every leak in naira and starts with a ₦100,000 leak diagnostic; oDiwan, an estate stewardship system for owners of hotels, malls, offices, apartments, schools, land and vehicles in Cameroon and Nigeria (one register and ledger, receipts, roles, English and French, FCFA and naira; installs as an app and is backed up nightly), offered by demo; and business websites for businesses anywhere, live in 7 days, from ₦400,000 in Nigeria or $1,000 elsewhere. It also makes its own apps: BeeWallet (a self-custody Bitcoin wallet), Obiverse (identity with a Lightning wallet inside), Ngumba (an offline scanner and invoice app) and oSalah (prayer times, Qibla and Quran), on the App Store and Google Play, and for Android from Obiverse Apps, its own store: install once, then every app installs and updates with a tap, each file checked against its signature.',
     about: 'Obiverse LLC. Contact: obiversellc@gmail.com, WhatsApp +1 240 975 0431.\n\nWebsites we built that are live: ogaplastic.com (a water tank manufacturer in Nigeria) and arteduxcel.com (technology procurement for businesses across Africa). We also built the platform behind jawacard.com (a fuel card for drivers in Cameroon), whose site was designed by JUJUMAKE. We built the platform behind styledevie.net (a Pan-African membership network for diplomacy and investment). Our own products include kwataverse.com (a marketplace: sell from your WhatsApp status, get paid in seconds) and 9scroll.com (encrypted memory for AI).',
     sections: [
-      { title: 'What we do', links: ['/', '/flowledger.html', '/month-end-leaks.html', '/website-design.html', '/website-cost.html', '/website-designer-calabar.html'] },
+      { title: 'What we do', links: ['/', '/flowledger.html', '/odiwan.html', '/fr/odiwan.html', '/month-end-leaks.html', '/website-design.html', '/website-cost.html', '/website-designer-calabar.html'] },
       { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/kwataverse.html', '/work/9scroll.html'] },
       { title: 'Apps', links: ['/apps/', '/beewallet.html', '/app.html', '/ngumba.html', '/osalah.html'] },
       { title: 'Support and policies', links: ['/support.html', '/osalah-support.html', '/privacy.html', '/terms.html', '/ngumba-privacy.html', '/ngumba-terms.html', '/osalah-privacy.html'] },

@@ -880,3 +880,15 @@ footer h4{color:#e3a548}
   .grid.g4>.card h3{font-size:17px}
   .grid.g4>.card p{font-size:13.5px}
 }
+
+/* oDiwan: real screens, framed. A screenshot is a window; the caretaker's view is a phone. */
+.shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0c1018;box-shadow:0 34px 70px -34px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.2)}
+.shot img{display:block;width:100%;height:auto}
+.dev-phone{margin:0 auto;width:min(300px,78%);padding:10px;border-radius:44px;background:#0b1526;border:1px solid #1c2b44;box-shadow:inset 0 0 0 2px rgba(255,255,255,.04),0 40px 70px -30px rgba(0,0,0,.85),0 0 60px -10px rgba(201,162,75,.18);transform:rotate(-2deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dev-phone:hover{transform:rotate(0) translateY(-4px)}
+.dev-phone img{display:block;width:100%;height:auto;border-radius:34px}
+@media (prefers-reduced-motion:reduce){.dev-phone,.dev-phone:hover{transform:none}}
+@media (max-width:620px){.shot{border-radius:10px}.dev-phone{margin-top:26px}}
+.t-full{grid-column:1/-1;grid-template-columns:minmax(0,1.1fr) 1fr;gap:34px}
+.t-full img.shot{max-height:none;width:100%;height:auto;border-radius:12px;padding:0}
+@media(max-width:620px){.t-full{grid-template-columns:1fr;gap:16px}}

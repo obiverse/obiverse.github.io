@@ -123,6 +123,7 @@
       return true;
     }
   };
+  PLAY['os-odiwan'] = PLAY['os-plat'];
 
   /* A page that shows one system on its own plays it once, when it comes into view */
   document.querySelectorAll('.os-stage[data-solo]').forEach(function (st) {
@@ -130,7 +131,7 @@
     if (fine && !still) lean(st);
     seen(st, function (v) {
       visible = v;
-      if (v && !done) { done = true; st.classList.add('wait'); if (!PLAY[p.id](p, st)) st.classList.remove('wait'); }
+      if (v && !done) { done = true; st.classList.add('wait'); if (!(PLAY[p.id] && PLAY[p.id](p, st))) st.classList.remove('wait'); }
     });
   });
 

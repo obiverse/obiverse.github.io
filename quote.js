@@ -5,7 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* /?svc=business#quote from the service pages */
-  var KEYS = { diagnostic: 'Leak diagnostic', website: 'Website', payments: 'Website with payments' };
+  var KEYS = { diagnostic: 'Leak diagnostic', website: 'Website', payments: 'Website with payments', odiwan: 'oDiwan demo' };
   var pre = KEYS[new URLSearchParams(location.search).get('svc')];
   if (pre && $('qs')) $('qs').value = pre;
 
@@ -14,6 +14,7 @@
     'Leak diagnostic': 'Money you couldn\u2019t account for, stock that didn\u2019t add up\u2026',
     'Website': 'Your business, what you sell, and who should find you\u2026',
     'Website with payments': 'What you sell, and how customers should pay\u2026',
+    'oDiwan demo': 'What you own (hotel, mall, apartments, land, vehicles\u2026), where, and who runs it day to day\u2026',
     'Not sure yet': 'What is slowing your business down?'
   };
   function ask() { if ($('qs') && $('qm') && ASK[$('qs').value]) $('qm').placeholder = ASK[$('qs').value]; }
