@@ -9,11 +9,13 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 ## What we do
 
 - [OBIVERSE](https://obiverse.github.io/): For Africa's builders: we read the records you already keep, show you where the money went and stop the leak. FlowLedger, websites and apps, by Kwatasoft.
+- [Systems You Can Own: Business Software for Africa](https://obiverse.github.io/systems/): FlowLedger, oDiwan, websites and marketplaces: systems built and running today. See it first, get two options in writing, pay 60% to start and 40% when it is live.
 - [FlowLedger by Kwatasoft: Stock, Sales & Debts Ledger](https://obiverse.github.io/flowledger.html): The stock, sales, debts and bank ledger for manufacturers and distributors in Nigeria, on your phone and on WhatsApp. Every leak ranked in naira, every night at 9pm.
 - [oDiwan: Property Management Software for Owners](https://obiverse.github.io/odiwan.html): oDiwan keeps your hotel, mall, offices, apartments, school, land and vehicles in one register: who owes, what is broken, what is due. English and French, FCFA and naira.
+- [Website Design for Businesses in Nigeria, Live in 7 Days](https://obiverse.github.io/website-design.html): Business websites found on Google and one tap from WhatsApp, built and launched in 7 days: ₦400,000 in Nigeria, $1,000 elsewhere. 60% to start.
+- [Marketplace: Your Own Market Online, Built for You](https://obiverse.github.io/marketplace.html): Sellers open a stall from a photo and a price, buyers pay in seconds, every sale leaves a receipt. Built on the engine behind kwataverse.com, quoted after a call.
 - [oDiwan : logiciel de gestion immobilière et patrimoine](https://obiverse.github.io/fr/odiwan.html): oDiwan réunit hôtel, centre commercial, bureaux, appartements, école, terrains et véhicules dans un seul registre : impayés, pannes, échéances. En français, en FCFA.
 - [Stock, Sales and Bank Not Matching? Find the Leak](https://obiverse.github.io/month-end-leaks.html): Why stock, sales and the bank don't match at month-end: the six places the difference goes, and how to check each one yourself this week.
-- [Website Design for Businesses in Nigeria, Live in 7 Days](https://obiverse.github.io/website-design.html): Business websites found on Google and one tap from WhatsApp, built and launched in 7 days: ₦400,000 in Nigeria, $1,000 elsewhere. 60% to start.
 - [How Much Does a Website Cost in Nigeria? 2026 Prices](https://obiverse.github.io/website-cost.html): A business website costs ₦400,000 with us, ₦800,000 with online payments, and ₦25,000 a month to run. What that buys, and what to ask before you pay.
 - [Website Designer in Calabar: Live in 7 Days](https://obiverse.github.io/website-designer-calabar.html): Websites for businesses in Calabar and Cross River, found on Google and Google Maps and one tap from WhatsApp. From ₦400,000, live in 7 days.
 

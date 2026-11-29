@@ -1,0 +1,70 @@
+{
+  "about": "What Obiverse sells. One entry per system; `node tools/systems.mjs` writes /systems/, the quote form's choices, the menu and every footer from this file, and seo.config.mjs reads it for the catalogue's structured data. To put a new system on sale: build its page, add an entry here, run the tool, then `node tools/seo.mjs`. Never list a system that is not built and running.",
+  "nav": [
+    { "label": "Systems", "href": "/systems/" },
+    { "label": "Websites", "href": "/website-design.html" },
+    { "label": "Apps", "href": "/apps/" },
+    { "label": "Work", "href": "/work/" }
+  ],
+  "systems": [
+    {
+      "id": "flowledger",
+      "name": "FlowLedger",
+      "kind": "Product",
+      "for": "Manufacturers & distributors in Nigeria",
+      "line": "Find the leaks in your stock, sales and bank, ranked in naira, with the day on WhatsApp at 9pm.",
+      "page": "/flowledger.html",
+      "image": { "src": "/art/leak-960.webp", "srcset": "/art/leak-480.webp 480w, /art/leak-960.webp 960w", "w": 960, "h": 864, "alt": "A magnifying glass over a broken gold lane where coins fall through" },
+      "price": { "text": "Starts with a ₦100,000 leak diagnostic" },
+      "cta": "Book a diagnostic",
+      "offers": [
+        { "key": "diagnostic", "value": "Leak diagnostic", "text": "Leak diagnostic (₦100,000)", "ask": "Money you couldn’t account for, stock that didn’t add up…" }
+      ]
+    },
+    {
+      "id": "odiwan",
+      "name": "oDiwan",
+      "kind": "Product",
+      "for": "Owners of hotels, malls, apartments, land & vehicles",
+      "line": "Everything you own in one register: who owes, what is broken, what is due. English and French, FCFA and naira.",
+      "page": "/odiwan.html",
+      "alt": { "fr": "/fr/odiwan.html" },
+      "image": { "src": "/art/odiwan-dash-en-800.webp", "srcset": "/art/odiwan-dash-en-800.webp 800w, /art/odiwan-dash-en-1600.webp 1600w", "w": 800, "h": 500, "alt": "The oDiwan dashboard for a demo estate, in FCFA", "screen": true },
+      "price": { "text": "Quoted after a 30-minute demo" },
+      "cta": "Book a demo",
+      "offers": [
+        { "key": "odiwan", "value": "oDiwan demo", "text": "oDiwan demo (estate & property system)", "ask": "What you own (hotel, mall, apartments, land, vehicles…), where, and who runs it day to day…" }
+      ]
+    },
+    {
+      "id": "websites",
+      "name": "Websites",
+      "kind": "Service",
+      "for": "Businesses anywhere",
+      "line": "Customers find you on Google and reach you on WhatsApp. Designed, built and live in 7 days.",
+      "page": "/website-design.html",
+      "image": { "src": "/art/web-960.webp", "srcset": "/art/web-480.webp 480w, /art/web-960.webp 960w", "w": 960, "h": 960, "alt": "A phone showing a client website, a WhatsApp chat bubble and a map pin" },
+      "price": { "text": "From ₦400,000 · 7 days", "usd": "From $1,000 · 7 days" },
+      "cta": "Get a website",
+      "offers": [
+        { "key": "website", "value": "Website", "text": "Website (₦400,000)", "usd": "Website ($1,000)", "ask": "Your business, what you sell, and who should find you…" },
+        { "key": "payments", "value": "Website with payments", "text": "Website with payments (₦800,000)", "usd": "Website with payments ($2,000)", "ask": "What you sell, and how customers should pay…" }
+      ]
+    },
+    {
+      "id": "marketplace",
+      "name": "Marketplace",
+      "kind": "Built for you",
+      "for": "Markets, associations and brands with many sellers",
+      "line": "Your own market online: sellers open a stall from a photo and a price, buyers pay, every sale leaves a receipt.",
+      "page": "/marketplace.html",
+      "proof": { "label": "kwataverse.com", "url": "https://kwataverse.com" },
+      "image": { "src": "/work-kwataverse.webp", "srcset": "/work-kwataverse.webp 960w", "w": 960, "h": 600, "alt": "The kwataverse.com marketplace home page", "screen": true },
+      "price": { "text": "Quoted in writing after a call" },
+      "cta": "Plan a marketplace",
+      "offers": [
+        { "key": "marketplace", "value": "Marketplace", "text": "Marketplace (sellers, payments, receipts)", "ask": "Who sells, who buys, and how they pay each other today…" }
+      ]
+    }
+  ]
+}

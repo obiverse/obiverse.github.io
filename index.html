@@ -37,7 +37,7 @@
   <div class="wrap">
     <a href="/" class="logo"><img src="logo-64.png" alt="" width="26" height="26">OBIVERSE</a>
     <nav>
-      <a href="/flowledger.html" class="nl">FlowLedger</a>
+      <a href="/systems/" class="nl">Systems</a>
       <a href="/website-design.html" class="nl">Websites</a>
       <a href="/apps/" class="nl">Apps</a>
       <a href="/work/" class="nl">Work</a>
@@ -240,7 +240,7 @@
       </div>
       <ul class="safe">
         <li><b>Pay 40% when it&rsquo;s live.</b> 60% to start, the rest when it is live and in use.</li>
-        <li><b>Every price is on the page.</b> <a href="/website-cost.html">No surprises</a>, and no discounts: we cut scope, not quality.</li>
+        <li><b>Prices before work.</b> <a href="/website-cost.html">Website prices</a> are on the page; systems get two options in writing after a demo. No discounts: we cut scope, not quality.</li>
         <li><b>See our work first.</b> <a href="/work/">Six live systems</a> you can open today.</li>
       </ul>
       <form onsubmit="go(event)" novalidate>
@@ -251,10 +251,13 @@
           <div><label for="qs">What you need *</label>
             <select id="qs" class="fi" required>
               <option value="">Choose&hellip;</option>
-              <option value="Leak diagnostic">Leak diagnostic (&#8358;100,000)</option>
-              <option value="Website" data-usd="Website ($1,000)">Website (&#8358;400,000)</option>
-              <option value="Website with payments" data-usd="Website with payments ($2,000)">Website with payments (&#8358;800,000)</option>
-              <option value="oDiwan demo">oDiwan demo (estate &amp; property system)</option>
+              <!-- systems:options -->
+              <option value="Leak diagnostic" data-key="diagnostic" data-ask="Money you couldn’t account for, stock that didn’t add up…">Leak diagnostic (₦100,000)</option>
+              <option value="oDiwan demo" data-key="odiwan" data-ask="What you own (hotel, mall, apartments, land, vehicles…), where, and who runs it day to day…">oDiwan demo (estate &amp; property system)</option>
+              <option value="Website" data-key="website" data-ask="Your business, what you sell, and who should find you…" data-usd="Website ($1,000)">Website (₦400,000)</option>
+              <option value="Website with payments" data-key="payments" data-ask="What you sell, and how customers should pay…" data-usd="Website with payments ($2,000)">Website with payments (₦800,000)</option>
+              <option value="Marketplace" data-key="marketplace" data-ask="Who sells, who buys, and how they pay each other today…">Marketplace (sellers, payments, receipts)</option>
+              <!-- /systems:options -->
               <option value="Not sure yet">Not sure yet</option>
             </select></div>
           <div class="ff"><label for="qm">Tell us more</label><textarea id="qm" class="fi" maxlength="2000" placeholder="Money you couldn&rsquo;t account for, stock that didn&rsquo;t add up, customers who can&rsquo;t find you&hellip;"></textarea></div>
@@ -286,7 +289,7 @@
 <footer>
   <div class="wrap">
     <div><a href="/" class="logo" style="margin-bottom:10px"><img src="logo-64.png" alt="" width="26" height="26">OBIVERSE</a><p class="muted small">Obiverse LLC, home of Kwatasoft: systems that stop the leak.</p></div>
-    <div><h4>What we do</h4><a href="/flowledger.html">FlowLedger</a><a href="/odiwan.html">oDiwan</a><a href="/website-design.html">Websites</a><a href="/work/">Our work</a><a href="#start">Book a diagnostic</a></div>
+    <div><h4>What we do</h4><a href="/flowledger.html">FlowLedger</a><a href="/odiwan.html">oDiwan</a><a href="/website-design.html">Websites</a><a href="/marketplace.html">Marketplace</a><a href="/systems/">All systems</a><a href="/work/">Our work</a><a href="/#start">Talk to us</a></div>
     <div><h4>Our apps</h4><a href="/apps/">Obiverse Apps</a><a href="/app.html">Obiverse</a><a href="/beewallet.html">BeeWallet</a><a href="/ngumba.html">Ngumba</a><a href="/osalah.html">oSalah</a><a href="/wasmverse/">Letterverse</a></div>
     <div><h4>Contact</h4><a href="https://wa.me/12409750431" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:obiversellc@gmail.com">obiversellc@gmail.com</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
   </div>

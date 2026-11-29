@@ -15,6 +15,13 @@ const home = { name: 'OBIVERSE', path: '/' };
 const CARD = { image: '/og-obiverse.png', imageWidth: 1200, imageHeight: 630, imageAlt: 'Every penny has an address. OBIVERSE: FlowLedger, websites, apps' };
 // FAQPage nodes: answer engines read them (Google shows no snippet). Keep each answer the page's visible text.
 const faq = (...qa) => ({ '@type': 'FAQPage', mainEntity: qa.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) });
+// What we sell (tools/systems.mjs writes /systems/ from it): the catalogue's ItemList comes from the same file.
+import { readFileSync } from 'node:fs';
+const { systems: SYSTEMS } = JSON.parse(readFileSync(new URL('./systems.json', import.meta.url), 'utf8'));
+const catalogue = {
+  '@type': 'ItemList', name: 'Systems you can own',
+  itemListElement: SYSTEMS.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.page, description: x.line })),
+};
 const BEE = { image: '/beewallet-icon.png', imageWidth: 512, imageHeight: 512, imageAlt: 'The BeeWallet icon' };
 
 export default {
@@ -55,6 +62,11 @@ export default {
           { '@type': 'Offer', name: 'Website care', itemOffered: { '@id': '/website-design.html#service' }, price: '50', priceCurrency: 'USD', description: 'Monthly' },
         ],
       },
+    },
+    marketplace: {
+      '@type': 'Service', '@id': '/marketplace.html#service', name: 'Marketplace', serviceType: 'Online marketplace development',
+      url: '/marketplace.html', provider: { '@id': '/#studio' },
+      description: 'Your own market online, built on the engine behind kwataverse.com: sellers open a stall from a photo and a price, buyers pay in seconds, every sale leaves a receipt. Quoted in writing after a call.',
     },
     websites: {
       '@type': 'Service', '@id': '/website-design.html#service', name: 'Website design', serviceType: 'Website design',
@@ -188,6 +200,26 @@ export default {
         ['Et le Mobile Money ?', 'Les paiements par Mobile Money, en espèces ou par virement sont enregistrés avec la référence de transaction et le nom de qui a encaissé, et chacun reçoit son reçu. Le rapprochement automatique avec les relevés Mobile Money et bancaires arrive bientôt.'],
       )],
       image: '/art/og/odiwan-fr.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'oDiwan : tout ce que vous possédez, dans un seul registre. Le tableau de bord d’un domaine de démonstration en FCFA',
+    },
+    {
+      path: '/systems/', query: 'business software systems in africa', title: 'Systems You Can Own: Business Software for Africa',
+      ogTitle: 'Systems you can own — see it working, then make it yours',
+      description: 'FlowLedger, oDiwan, websites and marketplaces: systems built and running today. See it first, get two options in writing, pay 60% to start and 40% when it is live.',
+      entities: ['studio', 'flowledger', 'odiwan', 'websites', 'marketplace'], crumbs: [home, { name: 'Systems' }], priority: '0.9',
+      graph: [catalogue],
+      image: '/art/og/systems.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Systems you can own: FlowLedger, oDiwan, websites and marketplaces',
+    },
+    {
+      path: '/marketplace.html', query: 'build an online marketplace for sellers', title: 'Marketplace: Your Own Market Online, Built for You',
+      ogTitle: 'Marketplace: your own market, online',
+      description: 'Sellers open a stall from a photo and a price, buyers pay in seconds, every sale leaves a receipt. Built on the engine behind kwataverse.com, quoted after a call.',
+      entities: ['marketplace', 'studio'], crumbs: [home, { name: 'Systems', path: '/systems/' }, { name: 'Marketplace' }], priority: '0.8',
+      graph: [faq(
+        ['How do buyers pay?', 'kwataverse.com is paid in bitcoin, in seconds, from anywhere. For your market we agree the payment methods your buyers use on the call, and they go into the written quote.'],
+        ['Do sellers need an app?', 'No. A stall is a web page: sellers make it on their phone and share it as a link.'],
+        ['Who owns it?', 'You do: your name, your address, your sellers. We host it and look after it every month, and your data stays yours.'],
+      )],
+      image: '/art/og/marketplace.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Marketplace: your own market, online. Stalls, payments and receipts',
     },
     {
       path: '/website-design.html', query: 'website design for businesses in nigeria', title: 'Website Design for Businesses in Nigeria, Live in 7 Days',
@@ -359,7 +391,7 @@ export default {
     summary: 'OBIVERSE (Obiverse LLC, home of Kwatasoft) builds systems that stop the leak for Africa\'s builders: FlowLedger, a stock, sales, debts and bank ledger on the phone and WhatsApp for manufacturers and distributors in Nigeria, which ranks every leak in naira and starts with a ₦100,000 leak diagnostic; oDiwan, an estate stewardship system for owners of hotels, malls, offices, apartments, schools, land and vehicles in Cameroon and Nigeria (one register and ledger, receipts, roles, English and French, FCFA and naira; installs as an app and is backed up nightly), offered by demo; and business websites for businesses anywhere, live in 7 days, from ₦400,000 in Nigeria or $1,000 elsewhere. It also makes its own apps: BeeWallet (a self-custody Bitcoin wallet), Obiverse (identity with a Lightning wallet inside), Ngumba (an offline scanner and invoice app) and oSalah (prayer times, Qibla and Quran), on the App Store and Google Play, and for Android from Obiverse Apps, its own store: install once, then every app installs and updates with a tap, each file checked against its signature.',
     about: 'Obiverse LLC. Contact: obiversellc@gmail.com, WhatsApp +1 240 975 0431.\n\nWebsites we built that are live: ogaplastic.com (a water tank manufacturer in Nigeria) and arteduxcel.com (technology procurement for businesses across Africa). We also built the platform behind jawacard.com (a fuel card for drivers in Cameroon), whose site was designed by JUJUMAKE. We built the platform behind styledevie.net (a Pan-African membership network for diplomacy and investment). Our own products include kwataverse.com (a marketplace: sell from your WhatsApp status, get paid in seconds) and 9scroll.com (encrypted memory for AI).',
     sections: [
-      { title: 'What we do', links: ['/', '/flowledger.html', '/odiwan.html', '/fr/odiwan.html', '/month-end-leaks.html', '/website-design.html', '/website-cost.html', '/website-designer-calabar.html'] },
+      { title: 'What we do', links: ['/', '/systems/', ...SYSTEMS.map((x) => x.page), '/fr/odiwan.html', '/month-end-leaks.html', '/website-cost.html', '/website-designer-calabar.html'] },
       { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/kwataverse.html', '/work/9scroll.html'] },
       { title: 'Apps', links: ['/apps/', '/beewallet.html', '/app.html', '/ngumba.html', '/osalah.html'] },
       { title: 'Support and policies', links: ['/support.html', '/osalah-support.html', '/privacy.html', '/terms.html', '/ngumba-privacy.html', '/ngumba-terms.html', '/osalah-privacy.html'] },

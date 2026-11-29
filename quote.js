@@ -4,21 +4,18 @@
   var WA = '12409750431', MAIL = 'obiversellc@gmail.com';
   var $ = function (id) { return document.getElementById(id); };
 
-  /* /?svc=business#quote from the service pages */
-  var KEYS = { diagnostic: 'Leak diagnostic', website: 'Website', payments: 'Website with payments', odiwan: 'oDiwan demo' };
-  var pre = KEYS[new URLSearchParams(location.search).get('svc')];
-  if (pre && $('qs')) $('qs').value = pre;
+  /* /?svc=<key>#start from the system pages; each choice carries its key and its last question
+     (written from systems.json by tools/systems.mjs) */
+  var qs = $('qs'), key = new URLSearchParams(location.search).get('svc');
+  var pre = qs && key && qs.querySelector('option[data-key="' + key.replace(/[^a-z0-9-]/gi, '') + '"]');
+  if (pre) qs.value = pre.value;
 
   /* the last question fits what they chose */
-  var ASK = {
-    'Leak diagnostic': 'Money you couldn\u2019t account for, stock that didn\u2019t add up\u2026',
-    'Website': 'Your business, what you sell, and who should find you\u2026',
-    'Website with payments': 'What you sell, and how customers should pay\u2026',
-    'oDiwan demo': 'What you own (hotel, mall, apartments, land, vehicles\u2026), where, and who runs it day to day\u2026',
-    'Not sure yet': 'What is slowing your business down?'
-  };
-  function ask() { if ($('qs') && $('qm') && ASK[$('qs').value]) $('qm').placeholder = ASK[$('qs').value]; }
-  if ($('qs')) { $('qs').addEventListener('change', ask); ask(); }
+  function ask() {
+    var o = qs && qs.options[qs.selectedIndex], q = o && (o.getAttribute('data-ask') || (o.value === 'Not sure yet' && 'What is slowing your business down?'));
+    if (q && $('qm')) $('qm').placeholder = q;
+  }
+  if (qs) { qs.addEventListener('change', ask); ask(); }
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-svc]');

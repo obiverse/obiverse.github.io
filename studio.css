@@ -892,3 +892,20 @@ footer h4{color:#e3a548}
 .t-full{grid-column:1/-1;grid-template-columns:minmax(0,1.1fr) 1fr;gap:34px}
 .t-full img.shot{max-height:none;width:100%;height:auto;border-radius:12px;padding:0}
 @media(max-width:620px){.t-full{grid-template-columns:1fr;gap:16px}}
+
+/* /systems/: the catalogue, written from systems.json. One wide card per system, art and words side by side. */
+.sys-list{display:grid;gap:22px}
+.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:center;padding:30px}
+.sys:nth-child(even) .sys-art{order:2}
+.sys-art{display:block}
+.sys-art img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;margin:0 auto}
+.sys-art img.shot{border-radius:12px;max-height:none}
+.sys h2{margin:6px 0 10px;font-size:clamp(30px,4vw,44px)}
+.sys h2 a{color:inherit;text-decoration:none}
+.sys .ctas{margin-top:20px;align-items:center}
+.sys .chip{margin-top:4px}
+.sys .muted.small{margin-top:10px}
+.facts a{color:inherit;text-decoration:none}.facts a:hover{color:var(--gold)}
+@media(max-width:860px){.sys{grid-template-columns:1fr;gap:20px;padding:22px}.sys:nth-child(even) .sys-art{order:0}.sys-art img{max-height:240px}}
+.grid.g4.steps{counter-reset:s}
+@media(max-width:620px){.grid.g4.steps{grid-template-columns:1fr}}
