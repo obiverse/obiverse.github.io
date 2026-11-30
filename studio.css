@@ -675,37 +675,41 @@ nav.crumbs{display:block;margin-bottom:22px;max-width:100%}
 
 /* ── Final pass: every component gets the same care as the breadcrumbs ─────────────────── */
 
-/* Work cards: a lit stage for each system, in its own colour. Dark on any page, like a screen. */
+/* Work cards: the client's real site, large, in a window and on a phone. One idea per card, room to breathe. */
 .work-card[href*="ogaplastic"]{--acc:46,170,110}.work-card[href*="jawacard"]{--acc:40,170,190}.work-card[href*="styledevie"]{--acc:212,170,90}
 .work-card[href*="arteduxcel"]{--acc:227,165,72}.work-card[href*="kwataverse"]{--acc:232,128,40}.work-card[href*="9scroll"]{--acc:60,180,140}
-.work-grid{counter-reset:w}
-.work-card{counter-increment:w;--acc:212,146,42;padding:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;color:#b9ad96;
-  background-image:radial-gradient(90% 70% at 50% 0%,rgba(var(--acc),.34),transparent 70%),linear-gradient(180deg,#0f1f38,#08121f),radial-gradient(300px circle at var(--mx,50%) var(--my,-40%),rgba(var(--acc),1),rgba(240,228,204,.1) 70%);
-  background-clip:padding-box,padding-box,border-box;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.work-card::before{content:counter(w,decimal-leading-zero);position:absolute;top:16px;right:20px;font:700 15px var(--f);letter-spacing:.14em;color:rgba(240,228,204,.35);z-index:2}
-.work-card img{width:100%;max-height:none;height:230px;object-fit:contain;margin:0;padding:22px 22px 0;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-a.work-card:hover img{transform:translateY(-10px) rotate(-1.2deg) scale(1.04)}
-.work-card .kind{order:-1;align-self:flex-start;margin:18px 0 0 20px;padding:7px 11px;border-radius:99px;background:rgba(var(--acc),.16);border:1px solid rgba(var(--acc),.35);color:rgb(var(--acc));font-size:11px;letter-spacing:.14em;position:relative;z-index:2}
-.work-card h3,.work-card p:not(.kind),.work-card .live-dot{margin-left:24px;margin-right:24px}
-.work-card h3{color:#f5ecda;font-size:26px;margin-top:6px}
-.work-card p:not(.kind){color:#9f957f;font-size:15px}
-.work-card .live-dot{color:#d8ccb5}
-.work-card .go{display:flex;align-items:center;justify-content:space-between;margin:auto 0 0;padding:16px 24px;border-top:1px solid rgba(240,228,204,.08);color:#e3a548}
-.work-card .go::after{content:'\2192';display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(var(--acc),.18);color:#fff;font-size:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-a.work-card:hover .go::after{transform:rotate(-45deg);background:rgb(var(--acc))}
-.work-card .go{font-size:0}.work-card .go::before{content:'See the work';font:700 13px var(--f);letter-spacing:.14em;text-transform:uppercase}
-/* the portfolio: a bento, the first and fourth wide, the last tile is yours */
-.work-grid.feature{grid-template-columns:repeat(3,1fr)}
-.work-grid.feature .work-card:nth-child(1),.work-grid.feature .work-card:nth-child(4){grid-column:span 2}
-.work-grid.feature .work-card:nth-child(1) img,.work-grid.feature .work-card:nth-child(4) img{height:300px}
-.work-grid.feature[data-f]:not([data-f="all"]) .work-card{grid-column:auto}
-.work-grid.feature[data-f]:not([data-f="all"]) .yours{display:none}
-.yours{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px;border-radius:20px;text-decoration:none;color:var(--t);border:1.5px dashed var(--gold);background:radial-gradient(80% 60% at 50% 0%,var(--glow),transparent 70%);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
-.yours:hover{transform:translateY(-4px);border-style:solid}
-.yours .plus{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 30px var(--f);color:var(--btn-text);background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 0 8px var(--glow);animation:here 2.2s ease-out infinite}
-.yours h3{font-size:26px}
-@media(max-width:860px){.work-grid.feature{grid-template-columns:1fr 1fr}.work-grid.feature .work-card:nth-child(4){grid-column:auto}}
-@media(max-width:620px){.work-grid.feature{grid-template-columns:1fr}.work-grid.feature .work-card:nth-child(1){grid-column:auto}.work-card img,.work-grid.feature .work-card img{height:210px}}
+.grid.work-grid{gap:40px 28px}
+.work-card{--acc:212,146,42;padding:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:var(--t);
+  box-shadow:0 22px 44px -34px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .3s}
+a.work-card:hover{transform:translateY(-6px);border-color:rgba(var(--acc),.55);box-shadow:0 40px 70px -40px rgba(var(--acc),.7)}
+.wk-stage{position:relative;display:block;aspect-ratio:16/11;overflow:hidden;
+  background:radial-gradient(90% 80% at 20% 0%,rgba(var(--acc),.5),transparent 70%),radial-gradient(60% 60% at 100% 100%,rgba(var(--acc),.22),transparent 70%),linear-gradient(160deg,#10223d,#07101d)}
+.wk-win{position:absolute;left:7%;top:13%;width:78%;border-radius:9px;overflow:hidden;background:#1b2638;padding-top:15px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.07),0 34px 50px -18px rgba(0,0,0,.75);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wk-win::before{content:'';position:absolute;top:5px;left:9px;width:28px;height:5px;background:radial-gradient(circle,rgba(255,255,255,.35) 2.2px,transparent 2.6px) 0 0/10px 5px repeat-x}
+.door .wk-stage img{display:block;width:100%;height:auto;max-height:none;margin:0;object-fit:fill;padding:0;filter:none}
+.door .wk-stage .wk-phone{position:absolute;right:6%;top:30%;width:23%;border-radius:16px;border:3px solid #05080e;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 40px -12px rgba(0,0,0,.8);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.door.work-card:hover img{transform:none}
+a.work-card:hover .wk-win{transform:translateY(-4px)}
+a.work-card:hover .wk-stage .wk-phone{transform:translateY(-12px) rotate(-2deg)}
+.work-card .kind{display:flex;align-items:center;gap:8px;margin:22px 26px 0;color:var(--td);font-size:11px;letter-spacing:.16em}
+.work-card .kind::before{content:'';width:16px;height:2px;border-radius:2px;flex:none;background:rgb(var(--acc))}
+.work-card h3,.work-card p:not(.kind),.work-card .live-dot{margin-left:26px;margin-right:26px}
+.work-card h3{color:var(--tb);font-size:26px;margin-top:8px;margin-bottom:4px}
+.work-card p:not(.kind){color:var(--t);font-size:15.5px;line-height:1.55}
+.work-card .live-dot{color:var(--td);margin-bottom:20px}
+.work-card .go{display:flex;align-items:center;justify-content:space-between;margin:auto 0 0;padding:15px 26px;border-top:1px solid var(--line);color:var(--gold);font-size:0}
+.work-card .go::before{content:'See the work';font:700 13px var(--f);letter-spacing:.14em;text-transform:uppercase}
+.work-card .go::after{content:'\2192';display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(var(--acc),.16);color:var(--tb);font-size:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+a.work-card:hover .go::after{transform:translateX(4px);background:rgb(var(--acc));color:#fff}
+/* phones: a row you swipe, one card and the edge of the next, instead of a wall of six */
+@media(max-width:620px){
+  .grid.work-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:6px 22px 22px;scroll-padding:0 22px;scrollbar-width:none}
+  .grid.work-grid::-webkit-scrollbar{display:none}
+  .work-grid .work-card{flex:0 0 84%;scroll-snap-align:start}
+  .work-card h3{font-size:23px}
+}
 
 /* Feature cards: numbered, with a gold edge of light on top */
 .grid.g4{counter-reset:f}
@@ -838,12 +842,6 @@ footer h4{color:#e3a548}
   .os-tabs [aria-selected="true"] i{width:calc(var(--p,100%) * .8)}
 }
 @media(max-width:620px){
-  /* work: a carousel you swipe, card by card, with the next one peeking in */
-  .work-grid:not(.feature){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .work-grid:not(.feature)::-webkit-scrollbar{display:none}
-  .work-grid:not(.feature)>.work-card{flex:0 0 82%;scroll-snap-align:center;animation:none}
-  .work-grid:not(.feature) .work-card img{height:180px;padding:16px 16px 0}
-  .work-grid:not(.feature) .work-card h3{font-size:22px}
   .swipe-hint{display:flex;align-items:center;gap:8px;margin-top:-4px;font:700 12px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--td)}
   .swipe-hint::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
   /* bento: pictures sized for a phone */
