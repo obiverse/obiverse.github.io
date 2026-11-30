@@ -1,6 +1,6 @@
 /* Obiverse Theme System — dark / light / system
    Loaded in <head> with blocking script to prevent flash.
-   Cycles: system → dark → light → system
+   Cycles: light → dark → system → light (light is the default)
    Persists to localStorage('obi-theme') */
 
 (function () {
@@ -18,28 +18,29 @@
   }
 
   // Apply immediately (before paint)
-  var stored = localStorage.getItem(STORAGE_KEY) || 'system';
+  var stored = 'light';
+  try { stored = localStorage.getItem(STORAGE_KEY) || 'light'; } catch (e) {}
   applyTheme(stored);
 
   // Listen for system changes when in system mode
   window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () {
-    if ((localStorage.getItem(STORAGE_KEY) || 'system') === 'system') {
+    if (root.getAttribute('data-theme-setting') === 'system') {
       applyTheme('system');
     }
   });
 
   // Expose toggle for buttons
   window.obiThemeCycle = function () {
-    var current = localStorage.getItem(STORAGE_KEY) || 'system';
-    var next = current === 'system' ? 'dark' : current === 'dark' ? 'light' : 'system';
-    localStorage.setItem(STORAGE_KEY, next);
+    var current = root.getAttribute('data-theme-setting') || 'light';
+    var next = current === 'light' ? 'dark' : current === 'dark' ? 'system' : 'light';
+    try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
     applyTheme(next);
     updateToggleIcons();
   };
 
   // Update all toggle buttons on the page
   window.updateToggleIcons = function () {
-    var setting = root.getAttribute('data-theme-setting') || 'system';
+    var setting = root.getAttribute('data-theme-setting') || 'light';
     var icons = document.querySelectorAll('.theme-icon');
     for (var i = 0; i < icons.length; i++) {
       // ◐ system, ● dark, ○ light

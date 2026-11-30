@@ -46,7 +46,7 @@ export default {
     studio: {
       '@type': 'ProfessionalService', '@id': '/#studio', name: 'OBIVERSE', url: '/',
       parentOrganization: { '@id': '#org' }, image: '/icon-512.png',
-      description: 'Systems that stop the leak for Africa\'s builders: FlowLedger, the stock, sales, debts and bank ledger that ranks every leak in naira for businesses in Nigeria, and websites live in 7 days for businesses anywhere.',
+      description: 'Websites, apps and business software for businesses in Africa: websites live in 7 days, apps for Android and iPhone, FlowLedger for stock, sales and bank in Nigeria, and oDiwan for estates.',
       slogan: 'Every penny has an address.', brand: { '@type': 'Brand', name: 'Kwatasoft' },
       priceRange: '₦100,000 - ₦800,000; $1,000 - $2,000', currenciesAccepted: 'NGN, USD', knowsAbout: ['Inventory and stock control', 'Distributor accounts', 'Bank reconciliation', 'Website design', 'Search engine optimization'], email: 'obiversellc@gmail.com', telephone: '+12409750431',
       address: { '@type': 'PostalAddress', addressCountry: 'US' },
@@ -148,19 +148,19 @@ export default {
       image: '/art/og/apps.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Obiverse Apps: our apps for Android and iPhone, free',
     },
     {
-      path: '/', query: 'kwatasoft obiverse', title: 'OBIVERSE',
-      fullTitle: 'Kwatasoft: Every Penny Has an Address — OBIVERSE',
-      ogTitle: 'Every penny has an address — OBIVERSE',
-      description: 'For Africa\'s builders: we read the records you already keep, show you where the money went and stop the leak. FlowLedger, websites and apps, by Kwatasoft.',
+      path: '/', query: 'websites apps and business software', title: 'Websites, Apps & Business Software for Africa',
+      ogTitle: 'We build websites, apps and software for your business',
+      description: 'We build websites, apps and business software for businesses in Nigeria, Cameroon and across Africa. See 15 systems we built, then tell us what you need.',
       entities: ['studio', 'flowledger', 'websites'], lastmod: '2026-08-19', priority: '1.0',
       graph: [faq(
+        ['What does Obiverse do?', 'We build websites, apps and business software, and look after them: websites that bring customers, apps for Android and iPhone, and systems for stock, money and property. We are a software studio, not a trading or investment platform.'],
         ['What is a leak diagnostic?', 'In 2–3 hours we go through the records you already keep (bank statements, sales, dispatches, stock and payments) and show you where money is leaking, ranked in naira, with the rows behind each finding. It costs ₦100,000 and is credited in full toward setup if you go ahead within 30 days.'],
         ['Do my staff have to learn new software?', 'Not in week one. We import what your systems already produce: Excel, CSV or PDF. Later, staff can record on their phones or by WhatsApp message, one role at a time, and every entry is read back before it is saved.'],
-        ['Do you work outside Nigeria?', 'Websites, yes: we build for businesses anywhere, priced in naira in Nigeria and in dollars elsewhere. FlowLedger is for businesses in Nigeria, and the owner can be anywhere: many run their business at home from abroad.'],
+        ['Do you work outside Nigeria?', 'Yes. We build websites, apps and systems for businesses anywhere: Jawa runs in Cameroon, and oDiwan is built for estates there, in English and French. FlowLedger is for businesses in Nigeria, and the owner can be anywhere.'],
         ['How much does a website cost?', '₦400,000 in Nigeria, $1,000 elsewhere, for a multi-page site with branding, SEO, Google Maps and a WhatsApp button, live in 7 days. ₦800,000 or $2,000 adds a custom design, payments, an admin panel and analytics. Care is ₦25,000 or $50 a month. You pay 60% to start and 40% at go-live.'],
         ['Do you give discounts?', 'No. If the budget is tight we reduce the scope, never the price, so what you get is always done properly.'],
       )],
-      image: '/art/og/home.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Every penny has an address: money flows from a shop to a bank, a leak found under a magnifying glass',
+      image: '/art/og/home.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'We build websites, apps and software for your business: client websites on laptops and our apps on phones',
     },
     {
       path: '/flowledger.html', query: 'kwatasoft flowledger stock sales and debts ledger', title: 'FlowLedger by Kwatasoft: Stock, Sales & Debts Ledger',
@@ -409,7 +409,7 @@ export default {
   ],
 
   llms: {
-    summary: 'OBIVERSE (Obiverse LLC, home of Kwatasoft) builds systems that stop the leak for Africa\'s builders: FlowLedger, a stock, sales, debts and bank ledger on the phone and WhatsApp for manufacturers and distributors in Nigeria, which ranks every leak in naira and starts with a ₦100,000 leak diagnostic; oDiwan, an estate stewardship system for owners of hotels, malls, offices, apartments, schools, land and vehicles in Cameroon and Nigeria (one register and ledger, receipts, roles, English and French, FCFA and naira; installs as an app and is backed up nightly), offered by demo; and business websites for businesses anywhere, live in 7 days, from ₦400,000 in Nigeria or $1,000 elsewhere. It also makes its own apps: BeeWallet (a self-custody Bitcoin wallet), Obiverse (identity with a Lightning wallet inside), Ngumba (an offline scanner and invoice app) and oSalah (prayer times, Qibla and Quran), on the App Store and Google Play, and for Android from Obiverse Apps, its own store: install once, then every app installs and updates with a tap, each file checked against its signature.',
+    summary: 'OBIVERSE (Obiverse LLC, home of Kwatasoft) builds websites, apps and business software for businesses in Africa: FlowLedger, a stock, sales, debts and bank ledger on the phone and WhatsApp for manufacturers and distributors in Nigeria, which ranks every leak in naira and starts with a ₦100,000 leak diagnostic; oDiwan, an estate stewardship system for owners of hotels, malls, offices, apartments, schools, land and vehicles in Cameroon and Nigeria (one register and ledger, receipts, roles, English and French, FCFA and naira; installs as an app and is backed up nightly), offered by demo; and business websites for businesses anywhere, live in 7 days, from ₦400,000 in Nigeria or $1,000 elsewhere. It also makes its own apps: BeeWallet (a self-custody Bitcoin wallet), Obiverse (identity with a Lightning wallet inside), Ngumba (an offline scanner and invoice app) and oSalah (prayer times, Qibla and Quran), on the App Store and Google Play, and for Android from Obiverse Apps, its own store: install once, then every app installs and updates with a tap, each file checked against its signature.',
     about: 'Obiverse LLC. Contact: obiversellc@gmail.com, WhatsApp +1 240 975 0431.\n\nWebsites we built that are live: ogaplastic.com (a water tank manufacturer in Nigeria) and arteduxcel.com (technology procurement for businesses across Africa). We also built the platform behind jawacard.com (a fuel card for drivers in Cameroon), whose site was designed by JUJUMAKE. We built the platform behind styledevie.net (a Pan-African membership network for diplomacy and investment). Our own products include kwataverse.com (a marketplace: sell from your WhatsApp status, get paid in seconds) and 9scroll.com (encrypted memory for AI).',
     sections: [
       { title: 'What we do', links: ['/', '/systems/', ...SYSTEMS.map((x) => x.page), '/fr/odiwan.html', '/month-end-leaks.html', '/website-cost.html', '/website-designer-calabar.html'] },

@@ -122,7 +122,7 @@ ${systems.map(card).join('\n')}
 
 <footer>
   <div class="wrap">
-    <div><a href="/" class="logo" style="margin-bottom:10px"><img src="/logo-64.png" alt="" width="26" height="26">OBIVERSE</a><p class="muted small">Obiverse LLC, home of Kwatasoft: systems that stop the leak.</p></div>
+    <div><a href="/" class="logo" style="margin-bottom:10px"><img src="/logo-64.png" alt="" width="26" height="26">OBIVERSE</a><p class="muted small">Obiverse LLC, home of Kwatasoft: websites, apps and business software.</p></div>
     <div>${footer}
     <div><h4>Our apps</h4><a href="/apps/">Obiverse Apps</a><a href="/app.html">Obiverse</a><a href="/beewallet.html">BeeWallet</a><a href="/ngumba.html">Ngumba</a><a href="/osalah.html">oSalah</a></div>
     <div><h4>Contact</h4><a href="https://wa.me/12409750431" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:obiversellc@gmail.com">obiversellc@gmail.com</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>

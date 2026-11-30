@@ -2,7 +2,7 @@
 
     python3 tools/art/cards.py            -> art/og/<name>.jpg for every card below
 
-Each card is the page's own Blender render, its headline and one line that sells it, on the brand's navy.
+Each card is the page's own Blender render, its headline and one line that sells it, on warm sand.
 Uses the full-size renders in tools/art/out (rebuild them first if that folder is empty).
 """
 import os, subprocess, html
@@ -15,7 +15,7 @@ N = '₦'
 
 CARDS = {
     # name: (render, eyebrow, headline, chip)
-    'home': ('hero', 'Obiverse · Kwatasoft', 'Every penny has an address.', 'FlowLedger · Websites · Apps'),
+    'home': ('hero-work', 'Websites · Apps · Software', 'We build websites, apps and software for your business.', 'Nigeria · Cameroon · across Africa'),
     'flowledger': ('hero', 'FlowLedger', 'Know where every kilogram and every naira went.', f'Leak diagnostic {N}100,000'),
     'websites': ('web', 'Website design', 'A website that brings you customers.', f'From {N}400,000 · live in 7 days'),
     'website-cost': ('price', 'Website prices, 2026', 'How much does a website cost in Nigeria?', f'{N}400,000 · {N}800,000 · {N}25,000 a month'),
@@ -42,15 +42,15 @@ PAGE = '''<!doctype html><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=IBM+Plex+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
 html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}
-body{{background:radial-gradient(70% 90% at 80% 20%,rgba(201,125,29,.22),transparent 60%),#0a1628;color:#f0e4cc;font-family:Rajdhani,sans-serif}}
+body{{background:radial-gradient(70% 90% at 85% 10%,rgba(240,160,70,.30),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(220,120,80,.14),transparent 70%),#f4e8d6;color:#26190e;font-family:Rajdhani,sans-serif}}
 .l{{position:absolute;left:72px;top:70px;width:560px}}
-.mark{{display:flex;align-items:center;gap:14px;color:#c97d1d;font:700 24px Rajdhani;letter-spacing:.3em}}
+.mark{{display:flex;align-items:center;gap:14px;color:#a8601c;font:700 24px Rajdhani;letter-spacing:.3em}}
 .mark img{{width:34px;height:34px}}
-.eb{{margin-top:54px;color:#c97d1d;font:700 20px Rajdhani;letter-spacing:.22em;text-transform:uppercase}}
+.eb{{margin-top:54px;color:#a8601c;font:700 20px Rajdhani;letter-spacing:.22em;text-transform:uppercase}}
 h1{{margin:14px 0 0;font:700 {size}px/1.04 Rajdhani;letter-spacing:-.01em}}
-.chip{{position:absolute;left:72px;bottom:66px;font:600 22px 'IBM Plex Sans';padding:14px 22px;border-radius:99px;background:#c97d1d;color:#0a1628}}
+.chip{{position:absolute;left:72px;bottom:66px;font:600 22px 'IBM Plex Sans';padding:14px 22px;border-radius:99px;background:#a8601c;color:#fff}}
 .art{{position:absolute;right:-20px;top:50%;transform:translateY(-50%);width:600px;height:560px;display:grid;place-items:center}}
-.art img{{max-width:600px;max-height:540px;filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}}
+.art img{{max-width:600px;max-height:540px;filter:drop-shadow(0 30px 34px rgba(80,50,10,.28))}}
 </style>
 <div class="l"><div class="mark"><img src="file://{site}/logo-192.png">OBIVERSE</div><div class="eb">{eb}</div><h1>{h1}</h1></div>
 <div class="chip">{chip}</div>

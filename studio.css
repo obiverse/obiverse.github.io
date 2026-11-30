@@ -7,8 +7,9 @@
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/ibm-plex-sans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Rajdhani';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/rajdhani-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Rajdhani';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/rajdhani-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root,:root[data-theme="dark"]{--bg:#0a1628;--card:#0f1f38;--card2:#162a4a;--line:#1e3a5c;--gold:#c97d1d;--gold2:#d4922a;--gold-d:#8b5e1a;--t:#c8b89a;--tb:#f0e4cc;--td:#9a8d78;--btn-text:#060d18;--header-bg:rgba(10,22,40,.94);--input-bg:rgba(6,13,24,.6);--glow:rgba(201,125,29,.10);--ring:rgba(201,125,29,.35);--f:'Rajdhani',system-ui,sans-serif;--b:'IBM Plex Sans',system-ui,sans-serif}
-:root[data-theme="light"]{--bg:#f7f2ea;--card:#fffdf9;--card2:#f1e9dc;--line:#d9ccb6;--gold:#9e6b1b;--gold2:#b87a22;--gold-d:#a07030;--t:#4a4035;--tb:#1f1812;--td:#6a5d4e;--btn-text:#fff;--header-bg:rgba(247,242,234,.94);--input-bg:#fff;--glow:rgba(158,107,27,.07);--ring:rgba(158,107,27,.30)}
+:root[data-theme="dark"]{--bg:#0a1628;--card:#0f1f38;--card2:#162a4a;--line:#1e3a5c;--gold:#c97d1d;--gold2:#d4922a;--gold-d:#8b5e1a;--t:#c8b89a;--tb:#f0e4cc;--td:#9a8d78;--btn-text:#060d18;--header-bg:rgba(10,22,40,.94);--input-bg:rgba(6,13,24,.6);--glow:rgba(201,125,29,.10);--ring:rgba(201,125,29,.35)}
+:root{--f:'Rajdhani',system-ui,sans-serif;--b:'IBM Plex Sans',system-ui,sans-serif}
+:root:not([data-theme="dark"]){--bg:#faf4ea;--card:#fffcf6;--card2:#f5ead9;--line:#e6d6bf;--gold:#a8601c;--gold2:#bf7428;--gold-d:#94551a;--t:#4f4134;--tb:#24180e;--td:#715f4c;--btn-text:#fff;--header-bg:rgba(247,242,234,.94);--input-bg:#fff;--glow:rgba(158,107,27,.07);--ring:rgba(158,107,27,.30)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--t);font:16px/1.6 var(--b);-webkit-font-smoothing:antialiased}
@@ -157,7 +158,7 @@ footer a:hover{color:var(--gold)}
 /* NeXT × macOS: one light source, real depth, motion you feel more than see.
    NeXT gave us the discipline (hairlines, grids, nothing decorative); macOS the materials. */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--hi:rgba(255,255,255,.06);--sh:0 1px 2px rgba(0,0,0,.25),0 14px 34px -14px rgba(0,0,0,.5);--sheen:rgba(212,146,42,.10)}
-:root[data-theme="light"]{--hi:rgba(255,255,255,.95);--sh:0 1px 2px rgba(60,40,10,.06),0 14px 34px -14px rgba(60,40,10,.22);--sheen:rgba(184,122,34,.08)}
+:root:not([data-theme="dark"]){--hi:rgba(255,255,255,.95);--sh:0 1px 2px rgba(60,40,10,.06),0 14px 34px -14px rgba(60,40,10,.22);--sheen:rgba(184,122,34,.08)}
 @supports (background:color-mix(in srgb,red,blue)){header{background:color-mix(in srgb,var(--bg) 70%,transparent)}}
 header{backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 .hero h1{background:linear-gradient(180deg,var(--tb) 35%,var(--gold2) 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -258,8 +259,8 @@ nav a.nl[aria-current="page"]{color:var(--tb)}
 .split .ctas{justify-content:flex-start}
 .hero .split h1{margin-bottom:18px}
 .ill{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 26px rgba(40,24,6,.2))}
-:root[data-theme="dark"] .ill,:root:not([data-theme="light"]) .ill{filter:drop-shadow(0 26px 30px rgba(0,0,0,.5))}
-:root[data-theme="light"] .ill{filter:drop-shadow(0 24px 26px rgba(40,24,6,.2))}
+:root[data-theme="dark"] .ill,:root[data-theme="dark"] .ill{filter:drop-shadow(0 26px 30px rgba(0,0,0,.5))}
+:root:not([data-theme="dark"]) .ill{filter:drop-shadow(0 24px 26px rgba(40,24,6,.2))}
 .stage{position:relative;aspect-ratio:7/5}
 .stage>img,.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage>img{object-fit:contain;transition:opacity .8s ease .25s}
@@ -463,7 +464,7 @@ a.card.tilt:hover{--lift:-4px}
 @media(prefers-reduced-motion:reduce){.fl,.mcard::after,.bar2 em::before,.lanes em{animation:none}.os-panel,.tilt,.pop,.pins li{transition:none}}
 
 /* A page that opens on the night stage gets a night header, so the top of the screen is one piece of glass */
-body:has(main>.night:first-child) header{--bg:#07111f;--line:rgba(240,228,204,.1);--t:#b9ad96;--tb:#f5ecda;--td:#8f8572;--gold:#d4922a;--gold2:#e3a548;--btn-text:#060d18;background:rgba(7,17,31,.72)}
+:root[data-theme="dark"] body:has(main>.night:first-child) header{--bg:#07111f;--line:rgba(240,228,204,.1);--t:#b9ad96;--tb:#f5ecda;--td:#8f8572;--gold:#d4922a;--gold2:#e3a548;--btn-text:#060d18;background:rgba(7,17,31,.72)}
 /* On a phone the console is a close-up: fewer parts, larger type */
 @media(max-width:620px){
   .os-panel{transform:rotateX(3deg)}
@@ -656,8 +657,8 @@ body::after{content:'';position:fixed;inset:0;z-index:100;pointer-events:none;op
 nav.crumbs{display:block;margin-bottom:22px;max-width:100%}
 .crumbs ol{list-style:none;display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:5px;border-radius:99px;background:rgba(13,27,49,.55);border:1px solid rgba(240,228,204,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px -12px rgba(0,0,0,.6);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);overflow-x:auto;scrollbar-width:none;position:relative}
 .crumbs ol::-webkit-scrollbar{display:none}
-:root[data-theme="light"] .crumbs ol{background:rgba(255,253,249,.7);border-color:var(--line);box-shadow:0 8px 24px -14px rgba(60,40,10,.3)}
-:root[data-theme="light"] .night .crumbs ol{background:rgba(13,27,49,.55);border-color:rgba(240,228,204,.12)}
+:root:not([data-theme="dark"]) .crumbs ol{background:rgba(255,253,249,.7);border-color:var(--line);box-shadow:0 8px 24px -14px rgba(60,40,10,.3)}
+:root:not([data-theme="dark"]) .night .crumbs ol{background:rgba(13,27,49,.55);border-color:rgba(240,228,204,.12)}
 .crumbs li{display:flex;align-items:center;flex:none;animation:crumb .6s cubic-bezier(.2,.8,.2,1) both}
 .crumbs li:nth-child(2){animation-delay:.12s}.crumbs li:nth-child(3){animation-delay:.24s}.crumbs li:nth-child(4){animation-delay:.36s}
 @keyframes crumb{from{opacity:0;transform:translateX(-10px);filter:blur(6px)}}
@@ -916,3 +917,35 @@ footer h4{color:#e3a548}
 @media(max-width:860px){.sys{grid-template-columns:1fr;gap:20px;padding:22px}.sys:nth-child(even) .sys-art{order:0}.sys-art img{max-height:240px}}
 .grid.g4.steps{counter-reset:s}
 @media(max-width:620px){.grid.g4.steps{grid-template-columns:1fr}}
+
+/* Warm: the default look. Sand, cream and clay, soft light from the top right; the dark stage only when dark is chosen.
+   Screens (dashboards, phones, chats) keep their own colours, like real screens on a warm table. */
+:root:not([data-theme="dark"]) .night{--bg:#f4e8d6;--card:#fffaf2;--card2:#f7ecdc;--line:rgba(120,78,30,.15);--gold:#a8601c;--gold2:#b8682a;--gold-d:#8a5418;--t:#5a4a3a;--tb:#26190e;--td:#7a6852;--hi:rgba(255,255,255,.9);--sh:0 1px 2px rgba(80,50,10,.06),0 24px 50px -24px rgba(80,50,10,.28);--sheen:rgba(190,110,40,.10);--btn-text:#fff;background:#f4e8d6}
+:root:not([data-theme="dark"]) .night::before{background:radial-gradient(60% 60% at 85% 0%,rgba(240,160,70,.26),transparent 70%),radial-gradient(55% 55% at 0% 100%,rgba(220,120,80,.13),transparent 70%)}
+:root:not([data-theme="dark"]) .night.deep::after{display:none}
+:root:not([data-theme="dark"]) .hero.night h1,:root:not([data-theme="dark"]) .hero.night h1.kin{background:none;-webkit-text-fill-color:initial;color:var(--tb)}
+:root:not([data-theme="dark"]) .hero.night h1 em,:root:not([data-theme="dark"]) .hero.night h1.kin span:nth-of-type(n+3){font-style:normal;background:linear-gradient(180deg,#c9772c,#9a4f16);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+:root:not([data-theme="dark"]) .night .bo{color:var(--tb);border-color:rgba(90,60,30,.25)}
+:root:not([data-theme="dark"]) .night .tag{background:rgba(255,250,242,.9);color:var(--tb)}
+:root:not([data-theme="dark"]) .night .crumbs ol{background:rgba(255,252,246,.75);border-color:var(--line)}
+:root:not([data-theme="dark"]) .fl{background:rgba(255,251,244,.92);border-color:rgba(120,78,30,.14);box-shadow:0 14px 30px -16px rgba(80,50,10,.35)}
+:root:not([data-theme="dark"]) .fl b{color:var(--tb)}
+:root:not([data-theme="dark"]) .hero.night .stage>img,:root:not([data-theme="dark"]) .hero.night .stage>canvas{filter:drop-shadow(0 30px 34px rgba(80,50,10,.22))}
+:root:not([data-theme="dark"]) .rail a::before{background:#2f9e63;box-shadow:0 0 0 3px rgba(47,158,99,.16)}
+/* The home hero: our real work, the picture that says what we do. */
+.hero-work{position:relative;display:block;text-decoration:none;color:var(--t)}
+.hero-work>img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 34px rgba(80,50,10,.18))}
+.hero-work .f1{left:-3%;top:34%;right:auto;bottom:auto}
+.hero-work .f2{left:auto;right:8%;top:-5%;bottom:auto}
+.hero-work .f3{left:44%;right:auto;top:auto;bottom:-4%;display:flex}
+.hero-work .fl span{font:500 13px/1.3 var(--b)}
+.hero h1 em{font-style:normal}
+@media(max-width:620px){.hero-work .f1{left:0;top:30%}.hero-work .f2{right:2%;top:-6%}.hero-work .f3{left:36%;bottom:-6%}}
+:root:not([data-theme="dark"]) .mq span{-webkit-text-stroke:1.5px rgba(150,90,30,.38)}
+:root:not([data-theme="dark"]) .mq a:hover{color:var(--tb)}
+:root:not([data-theme="dark"]) .os-tabs button{background:rgba(255,251,244,.72);color:var(--td)}
+:root:not([data-theme="dark"]) .os-tabs [aria-selected="true"]{background:linear-gradient(180deg,rgba(232,150,60,.16),#fffaf2);border-color:rgba(168,96,28,.5);color:var(--t)}
+:root:not([data-theme="dark"]) .os-tabs [aria-selected="true"] b{color:var(--tb)}
+/* The footer closes the page in warm espresso rather than night. */
+:root:not([data-theme="dark"]) footer{--bg:#2b1d12;background:#2b1d12;--line:rgba(245,225,200,.12);--t:#d6c3a8;--td:#a8957c}
+:root:not([data-theme="dark"]) .os-tabs [aria-selected="true"] .short{color:var(--tb)}
