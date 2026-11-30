@@ -53,7 +53,7 @@ CARDS = {
     'letterverse-fr': ('case-letterverse', 'Notre produit · Bibliothèque d’apprentissage', 'Une bibliothèque gratuite pour les bâtisseurs.', 'Plus de 50 traités · se lit hors ligne'),
     'ngumba-fr': ('case-ngumba', 'Notre produit · Papiers d’entreprise', 'Le centre d’affaires dans votre poche.', 'ngumba.com · rien n’est mis en ligne'),
     'ogaplastic-fr': ('case-ogaplastic', 'Nos réalisations · Nigeria', 'Le site qui vend les citernes d’OGA PLASTIC.', 'ogaplastic.com · créé par Obiverse'),
-    'shop-fr': ('case-shop', 'Notre produit · Boutique en ligne', 'Un panier qui se conclut sur WhatsApp.', 'Sandales · parfums · chaises à louer'),
+    'shop-fr': ('case-shop', 'Notre produit · Boutique en ligne', 'Un panier qui se conclut sur WhatsApp.', 'Claquettes · parfums · chaises à louer'),
     'styledevie-fr': ('case-styledevie', 'Nos réalisations · Panafricaine', 'La plateforme de Style De Vie.', 'styledevie.net · plateforme par Obiverse'),
 }
 

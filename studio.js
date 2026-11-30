@@ -79,7 +79,8 @@
     sw.className = 'lang'; sw.hreflang = other; sw.lang = other;
     sw.href = alt.getAttribute('href').replace(/^https?:\/\/[^/]+/, '') + location.search + location.hash;
     sw.setAttribute('aria-label', FR ? 'Read in English' : 'Lire en français');
-    sw.innerHTML = '<b aria-hidden="true">' + lang.toUpperCase() + '</b><span aria-hidden="true">' + other.toUpperCase() + '</span>';
+    sw.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2S9.4 5.3 12 2.8z"/></svg>'
+      + '<span class="l-long" aria-hidden="true">' + (FR ? 'English' : 'Fran\u00e7ais') + '</span><span class="l-short" aria-hidden="true">' + other.toUpperCase() + '</span>';
     nav.insertBefore(sw, nav.querySelector('.btn') || nav.firstChild);
   }
 

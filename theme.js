@@ -43,8 +43,8 @@
     var setting = root.getAttribute('data-theme-setting') || 'light';
     var icons = document.querySelectorAll('.theme-icon');
     for (var i = 0; i < icons.length; i++) {
-      // ◐ system, ● dark, ○ light
-      icons[i].textContent = setting === 'system' ? '\u25D0' : setting === 'dark' ? '\u25CF' : '\u25CB';
+      // ◐ system, ☾ dark, ☀ light (U+FE0E: drawn as text, not emoji)
+      icons[i].textContent = setting === 'system' ? '\u25D0' : setting === 'dark' ? '\u263E\uFE0E' : '\u2600\uFE0E';
       icons[i].title = setting === 'system' ? 'Theme: System' : setting === 'dark' ? 'Theme: Dark' : 'Theme: Light';
     }
   };
