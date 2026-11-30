@@ -160,6 +160,7 @@ export default {
       ogTitle: 'We build websites, apps and software for your business',
       description: 'We build websites, apps and business software for businesses in Nigeria, Cameroon and across Africa. See 15 systems we built, then tell us what you need.',
       entities: ['studio', 'flowledger', 'websites'], lastmod: '2026-08-19', priority: '1.0',
+      alternates: { en: '/', fr: '/fr/', 'x-default': '/' },
       graph: [faq(
         ['What does Obiverse do?', 'We build websites, apps and business software, and look after them: websites that bring customers, apps for Android and iPhone, and systems for stock, money and property. We are a software studio, not a trading or investment platform.'],
         ['What is a leak diagnostic?', 'In 2–3 hours we go through the records you already keep (bank statements, sales, dispatches, stock and payments) and show you where money is leaking, ranked in naira, with the rows behind each finding. It costs ₦100,000 and is credited in full toward setup if you go ahead within 30 days.'],
@@ -169,6 +170,22 @@ export default {
         ['Do you give discounts?', 'No. If the budget is tight we reduce the scope, never the price, so what you get is always done properly.'],
       )],
       image: '/art/og/home.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'We build websites, apps and software for your business: client websites on laptops and our apps on phones',
+    },
+    {
+      path: '/fr/', query: 'création de site web cameroun', title: 'Création de sites web, applis et logiciels au Cameroun',
+      ogTitle: 'Nous créons des sites web, des applications et des logiciels pour votre entreprise',
+      description: 'Nous créons des sites web, des applications et des logiciels de gestion pour les entreprises du Cameroun et d’Afrique, en français et en anglais. Voyez nos réalisations.',
+      entities: ['studio', 'websites'], priority: '0.9',
+      lang: 'fr', alternates: { en: '/', fr: '/fr/', 'x-default': '/' },
+      graph: [faq(
+        ['Que fait Obiverse ?', 'Nous créons des sites web, des applications et des logiciels de gestion, et nous nous en occupons ensuite : des sites qui amènent des clients, des applications pour Android et iPhone, et des systèmes pour le stock, l’argent et le patrimoine. Nous sommes un studio de logiciels, pas une plateforme de trading ou d’investissement.'],
+        ['Travaillez-vous au Cameroun ?', 'Oui. Jawa, une carte carburant au Cameroun, tourne sur une plateforme que nous avons créée, en français et en anglais. oDiwan est conçu pour les patrimoines au Cameroun, en FCFA. Tout se passe sur WhatsApp ou en appel, où que vous soyez.'],
+        ['Combien coûte un site web ?', '1 000 $ pour un site de plusieurs pages avec votre identité visuelle, le référencement sur Google, Google Maps et un bouton WhatsApp, en ligne en 7 jours. 2 000 $ ajoute un design sur mesure, les paiements, un espace d’administration et les statistiques. Le suivi coûte 50 $ par mois. Vous payez 60 % au départ et 40 % à la mise en ligne.'],
+        ['Et oDiwan, combien ?', 'Le prix est fixé par patrimoine après une démo de 30 minutes, en FCFA ou en naira.'],
+        ['Mes informations sont-elles en sécurité ?', 'Vos informations ne servent qu’à votre projet et restent confidentielles. Elles vous appartiennent : vous pouvez les récupérer à tout moment.'],
+        ['Faites-vous des remises ?', 'Non. Si le budget est serré, nous réduisons le périmètre, jamais le prix : ce que vous recevez est toujours bien fait.'],
+      )],
+      image: '/art/og/home-fr.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Nous créons des sites web, des applications et des logiciels pour votre entreprise : des sites de clients sur des ordinateurs et nos applis sur des téléphones',
     },
     {
       path: '/flowledger.html', query: 'kwatasoft flowledger stock sales and debts ledger', title: 'FlowLedger by Kwatasoft: Stock, Sales & Debts Ledger',
@@ -420,7 +437,7 @@ export default {
     summary: 'OBIVERSE (Obiverse LLC, home of Kwatasoft) builds websites, apps and business software for businesses in Africa: FlowLedger, a stock, sales, debts and bank ledger on the phone and WhatsApp for manufacturers and distributors in Nigeria, which ranks every leak in naira and starts with a ₦100,000 leak diagnostic; oDiwan, an estate stewardship system for owners of hotels, malls, offices, apartments, schools, land and vehicles in Cameroon and Nigeria (one register and ledger, receipts, roles, English and French, FCFA and naira; installs as an app and is backed up nightly), offered by demo; and business websites for businesses anywhere, live in 7 days, from ₦400,000 in Nigeria or $1,000 elsewhere. It also makes its own apps: BeeWallet (a self-custody Bitcoin wallet), Obiverse (identity with a Lightning wallet inside), Ngumba (an offline scanner and invoice app) and oSalah (prayer times, Qibla and Quran), on the App Store and Google Play, and for Android from Obiverse Apps, its own store: install once, then every app installs and updates with a tap, each file checked against its signature.',
     about: 'Obiverse LLC. Contact: obiversellc@gmail.com, WhatsApp +1 240 975 0431.\n\nWebsites we built that are live: ogaplastic.com (a water tank manufacturer in Nigeria) and arteduxcel.com (technology procurement for businesses across Africa). We also built the platform behind jawacard.com (a fuel card for drivers in Cameroon), whose site was designed by JUJUMAKE. We built the platform behind styledevie.net (a Pan-African membership network for diplomacy and investment). Our own products include kwataverse.com (a marketplace: sell from your WhatsApp status, get paid in seconds) and 9scroll.com (encrypted memory for AI).',
     sections: [
-      { title: 'What we do', links: ['/', '/systems/', ...SYSTEMS.map((x) => x.page), '/fr/odiwan.html', '/month-end-leaks.html', '/website-cost.html', '/website-designer-calabar.html'] },
+      { title: 'What we do', links: ['/', '/systems/', ...SYSTEMS.map((x) => x.page), '/fr/', '/fr/odiwan.html', '/month-end-leaks.html', '/website-cost.html', '/website-designer-calabar.html'] },
       { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/shop.html', '/work/ngumba.html', '/work/kwataverse.html', '/work/letterverse.html', '/work/9scroll.html'] },
       { title: 'Apps', links: ['/apps/', '/beewallet.html', '/app.html', '/ngumba.html', '/osalah.html'] },
       { title: `The Letterverse: our free library${LETTERVERSE_BOOKS.length ? ` (${LETTERVERSE_BOOKS.length} books)` : ''}`, links: [

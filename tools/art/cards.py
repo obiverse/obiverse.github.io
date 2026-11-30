@@ -32,6 +32,7 @@ CARDS = {
     'ngumba': ('case-ngumba', 'Our product · Business papers', 'The business centre in your pocket.', 'ngumba.com · nothing uploaded'),
     '9scroll': ('case-9scroll', 'Our product', 'Memory for AI, in a vault only you can open.', '9scroll.com · built by Obiverse'),
     'odiwan': ('odiwan-en', 'oDiwan · Estate stewardship', 'Everything you own, in one register.', 'Hotel · Mall · Land · Vehicles · EN/FR'),
+    'home-fr': ('hero-work', 'Sites web · Applis · Logiciels', 'Nous créons des sites web, des applis et des logiciels pour votre entreprise.', 'Cameroun · Nigeria · toute l’Afrique'),
     'odiwan-fr': ('odiwan-fr', 'oDiwan · Gestion de patrimoine', 'Tout ce que vous possédez, dans un seul registre.', 'Hôtel · Commerces · Terrains · FCFA'),
     'marketplace': ('case-kwataverse', 'Marketplace · Built for you', 'Your own market, online.', 'Stalls · payments · receipts'),
     'systems': ('hero', 'Systems you can own', 'See it working. Then make it yours.', 'FlowLedger · oDiwan · Websites · Marketplace'),

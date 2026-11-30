@@ -711,6 +711,7 @@ a.work-card:hover .wk-stage .wk-phone{transform:translateY(-12px) rotate(-2deg)}
 .work-card .live-dot{color:var(--td);margin-bottom:20px}
 .work-card .go{display:flex;align-items:center;justify-content:space-between;margin:auto 0 0;padding:15px 26px;border-top:1px solid var(--line);color:var(--gold);font-size:0}
 .work-card .go::before{content:'See the work';font:700 13px var(--f);letter-spacing:.14em;text-transform:uppercase}
+:lang(fr) .work-card .go::before{content:'Voir le projet'}
 .work-card .go::after{content:'\2192';display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(var(--acc),.16);color:var(--tb);font-size:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
 a.work-card:hover .go::after{transform:translateX(4px);background:rgb(var(--acc));color:#fff}
 /* phones: a row you swipe, one card and the edge of the next, instead of a wall of six */

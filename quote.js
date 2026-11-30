@@ -3,6 +3,13 @@
 (function () {
   var WA = '12409750431', MAIL = 'obiversellc@gmail.com';
   var $ = function (id) { return document.getElementById(id); };
+  /* French pages (<html lang="fr">) speak French, in the form and in the message we receive */
+  var FR = document.documentElement.lang === 'fr';
+  var T = FR
+    ? { name: 'Veuillez indiquer votre nom.', phone: 'Veuillez indiquer votre WhatsApp ou votre téléphone.', svc: 'Veuillez choisir votre besoin.', wa: 'WhatsApp s’ouvre. Appuyez sur envoyer, et nous répondons sous 24 heures.', mail: 'Votre messagerie s’ouvre. Nous répondons sous 24 heures.',
+        head: 'Nouvelle demande', l: ['Nom', 'Entreprise', 'Téléphone', 'Besoin', 'Détails'], subj: 'Demande' }
+    : { name: 'Please enter your name.', phone: 'Please enter your WhatsApp or phone number.', svc: 'Please choose what you need.', wa: 'Opening WhatsApp. Press send there, and we reply within 24 hours.', mail: 'Opening your email app. We reply within 24 hours.',
+        head: 'New enquiry', l: ['Name', 'Business', 'Phone', 'Needs', 'What happened'], subj: 'Enquiry' };
 
   /* /?svc=<key>#start from the system pages; each choice carries its key and its last question
      (written from systems.json by tools/systems.mjs) */
@@ -28,7 +35,7 @@
     return { name: v('qn'), phone: v('qp'), business: v('qb'), service: svc, details: v('qm') };
   }
   function check(d) {
-    return !d.name ? 'Please enter your name.' : !d.phone ? 'Please enter your WhatsApp or phone number.' : !d.service ? 'Please choose what you need.' : '';
+    return !d.name ? T.name : !d.phone ? T.phone : !d.service ? T.svc : '';
   }
   function say(msg, ok) {
     var el = $('form-status');
@@ -37,9 +44,9 @@
   function text(d, star) {
     var b = function (s) { return star ? '*' + s + '*' : s.toUpperCase(); };
     return [
-      b('New enquiry') + ' (obiverse.github.io)', '',
-      'Name: ' + d.name, d.business && 'Business: ' + d.business, 'Phone: ' + d.phone,
-      'Needs: ' + d.service, d.details && ('\nWhat happened:\n' + d.details.slice(0, 1200))
+      b(T.head) + ' (obiverse.github.io' + (FR ? '/fr' : '') + ')', '',
+      T.l[0] + ': ' + d.name, d.business && T.l[1] + ': ' + d.business, T.l[2] + ': ' + d.phone,
+      T.l[3] + ': ' + d.service, d.details && ('\n' + T.l[4] + ':\n' + d.details.slice(0, 1200))
     ].filter(Boolean).join('\n');
   }
   function open(url) {
@@ -52,12 +59,12 @@
     var d = form(), err = check(d);
     if (err) return say(err);
     open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text(d, true)));
-    say('Opening WhatsApp. Press send there, and we reply within 24 hours.', true);
+    say(T.wa, true);
   };
   window.sendEmail = function () {
     var d = form(), err = check(d);
     if (err) return say(err);
-    location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Enquiry: ' + (d.business || d.name) + ' / ' + d.service) + '&body=' + encodeURIComponent(text(d, false));
-    say('Opening your email app. We reply within 24 hours.', true);
+    location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(T.subj + ': ' + (d.business || d.name) + ' / ' + d.service) + '&body=' + encodeURIComponent(text(d, false));
+    say(T.mail, true);
   };
 })();
