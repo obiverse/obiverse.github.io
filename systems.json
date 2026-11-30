@@ -1,10 +1,22 @@
 {
-  "about": "What Obiverse sells. One entry per system; `node tools/systems.mjs` writes /systems/, the quote form's choices, the menu and every footer from this file, and seo.config.mjs reads it for the catalogue's structured data. To put a new system on sale: build its page, add an entry here, run the tool, then `node tools/seo.mjs`. Never list a system that is not built and running.",
+  "about": "What Obiverse sells. One entry per system; `node tools/systems.mjs` writes /systems/, the quote form's choices, the menu and every footer from this file, and seo.config.mjs reads it for the catalogue's structured data. To put a new system on sale: build its page, add an entry here, run the tool, then `node tools/seo.mjs`. Never list a system that is not built and running. Each system's `fr` holds its French words (pages under /fr/); nav_fr is the French menu.",
   "nav": [
-    { "label": "Systems", "href": "/systems/" },
-    { "label": "Websites", "href": "/website-design.html" },
-    { "label": "Apps", "href": "/apps/" },
-    { "label": "Work", "href": "/work/" }
+    {
+      "label": "Systems",
+      "href": "/systems/"
+    },
+    {
+      "label": "Websites",
+      "href": "/website-design.html"
+    },
+    {
+      "label": "Apps",
+      "href": "/apps/"
+    },
+    {
+      "label": "Work",
+      "href": "/work/"
+    }
   ],
   "systems": [
     {
@@ -14,12 +26,41 @@
       "for": "Manufacturers & distributors in Nigeria",
       "line": "Find the leaks in your stock, sales and bank, ranked in naira, with the day on WhatsApp at 9pm.",
       "page": "/flowledger.html",
-      "image": { "src": "/art/leak-960.webp", "srcset": "/art/leak-480.webp 480w, /art/leak-960.webp 960w", "w": 960, "h": 864, "alt": "A magnifying glass over a broken gold lane where coins fall through" },
-      "price": { "text": "Starts with a ₦100,000 leak diagnostic" },
+      "image": {
+        "src": "/art/leak-960.webp",
+        "srcset": "/art/leak-480.webp 480w, /art/leak-960.webp 960w",
+        "w": 960,
+        "h": 864,
+        "alt": "A magnifying glass over a broken gold lane where coins fall through"
+      },
+      "price": {
+        "text": "Starts with a ₦100,000 leak diagnostic"
+      },
       "cta": "Book a diagnostic",
       "offers": [
-        { "key": "diagnostic", "value": "Leak diagnostic", "text": "Leak diagnostic (₦100,000)", "ask": "Money you couldn’t account for, stock that didn’t add up…" }
-      ]
+        {
+          "key": "diagnostic",
+          "value": "Leak diagnostic",
+          "text": "Leak diagnostic (₦100,000)",
+          "ask": "Money you couldn’t account for, stock that didn’t add up…"
+        }
+      ],
+      "fr": {
+        "name": "FlowLedger",
+        "kind": "Produit",
+        "for": "Fabricants et distributeurs au Nigeria",
+        "line": "Trouvez les fuites dans votre stock, vos ventes et votre banque, classées en naira, avec le résumé du jour sur WhatsApp à 21 h.",
+        "alt": "Une loupe au-dessus d’une piste dorée brisée d’où tombent des pièces",
+        "price": "Commence par un diagnostic des fuites à 100 000 ₦",
+        "cta": "Réserver un diagnostic",
+        "offers": [
+          {
+            "value": "Diagnostic des fuites",
+            "text": "Diagnostic des fuites (100 000 ₦)",
+            "ask": "L’argent introuvable, le stock qui ne tombait pas juste…"
+          }
+        ]
+      }
     },
     {
       "id": "odiwan",
@@ -28,13 +69,49 @@
       "for": "Owners of hotels, malls, apartments, land & vehicles",
       "line": "Everything you own in one register: who owes, what is broken, what is due. English and French, FCFA and naira.",
       "page": "/odiwan.html",
-      "alt": { "fr": "/fr/odiwan.html" },
-      "image": { "src": "/art/odiwan-dash-en-800.webp", "srcset": "/art/odiwan-dash-en-800.webp 800w, /art/odiwan-dash-en-1600.webp 1600w", "w": 800, "h": 500, "alt": "The oDiwan dashboard for a demo estate, in FCFA", "screen": true },
-      "price": { "text": "Quoted after a 30-minute demo" },
+      "alt": {
+        "fr": "/fr/odiwan.html"
+      },
+      "image": {
+        "src": "/art/odiwan-dash-en-800.webp",
+        "srcset": "/art/odiwan-dash-en-800.webp 800w, /art/odiwan-dash-en-1600.webp 1600w",
+        "w": 800,
+        "h": 500,
+        "alt": "The oDiwan dashboard for a demo estate, in FCFA",
+        "screen": true
+      },
+      "price": {
+        "text": "Quoted after a 30-minute demo"
+      },
       "cta": "Book a demo",
       "offers": [
-        { "key": "odiwan", "value": "oDiwan demo", "text": "oDiwan demo (estate & property system)", "ask": "What you own (hotel, mall, apartments, land, vehicles…), where, and who runs it day to day…" }
-      ]
+        {
+          "key": "odiwan",
+          "value": "oDiwan demo",
+          "text": "oDiwan demo (estate & property system)",
+          "ask": "What you own (hotel, mall, apartments, land, vehicles…), where, and who runs it day to day…"
+        }
+      ],
+      "fr": {
+        "name": "oDiwan",
+        "kind": "Produit",
+        "for": "Propriétaires d’hôtels, de commerces, d’appartements, de terrains et de véhicules",
+        "line": "Tout ce que vous possédez dans un seul registre : qui doit, ce qui est en panne, ce qui arrive à échéance. En français et en anglais, en FCFA et en naira.",
+        "alt": "Le tableau de bord oDiwan d’un domaine de démonstration, en FCFA",
+        "price": "Prix fixé après une démo de 30 minutes",
+        "cta": "Demander une démo",
+        "image": {
+          "src": "/art/odiwan-dash-fr-800.webp",
+          "srcset": "/art/odiwan-dash-fr-800.webp 800w, /art/odiwan-dash-fr-1600.webp 1600w"
+        },
+        "offers": [
+          {
+            "value": "Démo oDiwan",
+            "text": "Démo oDiwan (gestion de patrimoine)",
+            "ask": "Ce que vous possédez (hôtel, commerces, appartements, terrains, véhicules…), où, et qui gère au quotidien…"
+          }
+        ]
+      }
     },
     {
       "id": "websites",
@@ -43,13 +120,55 @@
       "for": "Businesses anywhere",
       "line": "Customers find you on Google and reach you on WhatsApp. Designed, built and live in 7 days.",
       "page": "/website-design.html",
-      "image": { "src": "/art/web-960.webp", "srcset": "/art/web-480.webp 480w, /art/web-960.webp 960w", "w": 960, "h": 960, "alt": "A phone showing a client website, a WhatsApp chat bubble and a map pin" },
-      "price": { "text": "From ₦400,000 · 7 days", "usd": "From $1,000 · 7 days" },
+      "image": {
+        "src": "/art/web-960.webp",
+        "srcset": "/art/web-480.webp 480w, /art/web-960.webp 960w",
+        "w": 960,
+        "h": 960,
+        "alt": "A phone showing a client website, a WhatsApp chat bubble and a map pin"
+      },
+      "price": {
+        "text": "From ₦400,000 · 7 days",
+        "usd": "From $1,000 · 7 days"
+      },
       "cta": "Get a website",
       "offers": [
-        { "key": "website", "value": "Website", "text": "Website (₦400,000)", "usd": "Website ($1,000)", "ask": "Your business, what you sell, and who should find you…" },
-        { "key": "payments", "value": "Website with payments", "text": "Website with payments (₦800,000)", "usd": "Website with payments ($2,000)", "ask": "What you sell, and how customers should pay…" }
-      ]
+        {
+          "key": "website",
+          "value": "Website",
+          "text": "Website (₦400,000)",
+          "usd": "Website ($1,000)",
+          "ask": "Your business, what you sell, and who should find you…"
+        },
+        {
+          "key": "payments",
+          "value": "Website with payments",
+          "text": "Website with payments (₦800,000)",
+          "usd": "Website with payments ($2,000)",
+          "ask": "What you sell, and how customers should pay…"
+        }
+      ],
+      "fr": {
+        "name": "Sites web",
+        "kind": "Service",
+        "for": "Toute entreprise, où qu’elle soit",
+        "line": "Vos clients vous trouvent sur Google et vous écrivent sur WhatsApp. Conçu, construit et en ligne en 7 jours.",
+        "alt": "Un téléphone avec le site d’un client, une bulle WhatsApp et un repère sur la carte",
+        "price": "À partir de 1 000 $ · 7 jours",
+        "cta": "Avoir un site web",
+        "offers": [
+          {
+            "value": "Site web",
+            "text": "Site web (1 000 $)",
+            "ask": "Votre entreprise, ce que vous vendez, et qui doit vous trouver…"
+          },
+          {
+            "value": "Site web avec paiements",
+            "text": "Site web avec paiements (2 000 $)",
+            "ask": "Ce que vous vendez, et comment vos clients doivent payer…"
+          }
+        ]
+      }
     },
     {
       "id": "marketplace",
@@ -58,13 +177,64 @@
       "for": "Markets, associations and brands with many sellers",
       "line": "Your own market online: sellers open a stall from a photo and a price, buyers pay, every sale leaves a receipt.",
       "page": "/marketplace.html",
-      "proof": { "label": "kwataverse.com", "url": "https://kwataverse.com" },
-      "image": { "src": "/work-kwataverse.webp", "srcset": "/work-kwataverse.webp 960w", "w": 960, "h": 600, "alt": "The kwataverse.com marketplace home page", "screen": true },
-      "price": { "text": "Quoted in writing after a call" },
+      "proof": {
+        "label": "kwataverse.com",
+        "url": "https://kwataverse.com"
+      },
+      "image": {
+        "src": "/work-kwataverse.webp",
+        "srcset": "/work-kwataverse.webp 960w",
+        "w": 960,
+        "h": 600,
+        "alt": "The kwataverse.com marketplace home page",
+        "screen": true
+      },
+      "price": {
+        "text": "Quoted in writing after a call"
+      },
       "cta": "Plan a marketplace",
       "offers": [
-        { "key": "marketplace", "value": "Marketplace", "text": "Marketplace (sellers, payments, receipts)", "ask": "Who sells, who buys, and how they pay each other today…" }
-      ]
+        {
+          "key": "marketplace",
+          "value": "Marketplace",
+          "text": "Marketplace (sellers, payments, receipts)",
+          "ask": "Who sells, who buys, and how they pay each other today…"
+        }
+      ],
+      "fr": {
+        "name": "Marketplace",
+        "kind": "Sur mesure",
+        "for": "Marchés, associations et marques avec de nombreux vendeurs",
+        "line": "Votre propre marché en ligne : les vendeurs ouvrent un étal à partir d’une photo et d’un prix, les acheteurs paient, chaque vente laisse un reçu.",
+        "alt": "La page d’accueil de la marketplace kwataverse.com",
+        "price": "Prix par écrit après un appel",
+        "cta": "Préparer une marketplace",
+        "offers": [
+          {
+            "value": "Marketplace",
+            "text": "Marketplace (vendeurs, paiements, reçus)",
+            "ask": "Qui vend, qui achète, et comment ils se paient aujourd’hui…"
+          }
+        ]
+      }
+    }
+  ],
+  "nav_fr": [
+    {
+      "label": "Systèmes",
+      "href": "/fr/systems/"
+    },
+    {
+      "label": "Sites web",
+      "href": "/fr/website-design.html"
+    },
+    {
+      "label": "Applis",
+      "href": "/fr/apps/"
+    },
+    {
+      "label": "Réalisations",
+      "href": "/fr/work/"
     }
   ]
 }

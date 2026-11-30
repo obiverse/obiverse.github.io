@@ -71,6 +71,18 @@
   addEventListener('load', function () { to(current); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { to(current); });
 
+  /* EN | FR: the same page in the other language, from the head's hreflang links (tools/seo.mjs writes them) */
+  var lang = FR ? 'fr' : 'en', other = FR ? 'en' : 'fr';
+  var alt = document.querySelector('link[rel="alternate"][hreflang="' + other + '"]');
+  if (alt) {
+    var sw = document.createElement('a');
+    sw.className = 'lang'; sw.hreflang = other; sw.lang = other;
+    sw.href = alt.getAttribute('href').replace(/^https?:\/\/[^/]+/, '') + location.search + location.hash;
+    sw.setAttribute('aria-label', FR ? 'Read in English' : 'Lire en français');
+    sw.innerHTML = '<b aria-hidden="true">' + lang.toUpperCase() + '</b><span aria-hidden="true">' + other.toUpperCase() + '</span>';
+    nav.insertBefore(sw, nav.querySelector('.btn') || nav.firstChild);
+  }
+
   /* Phone and tablet: the sheet */
   var cta = nav.querySelector('.btn'), theme = nav.querySelector('.theme');
   var btn = document.createElement('button');

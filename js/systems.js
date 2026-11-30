@@ -1,6 +1,7 @@
 /* The home page's living parts: glass that drifts with the pointer, and the console of systems you can own.
    Everything runs only while on screen. With reduced motion, each screen simply shows its finished state. */
 (function () {
+  var FR = document.documentElement.lang === 'fr';   /* pages under /fr/ */
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(pointer: fine)').matches;
   function seen(el, cb) {
@@ -43,17 +44,21 @@
   if (lk) {
     var ticks = [].slice.call(lk.querySelectorAll('.tick')), dots = [].slice.call(lk.querySelectorAll('.tally .dots i'));
     var n = lk.querySelector('.tally .n'), say = lk.querySelector('.tally .say'), wa = lk.querySelector('.wa-leaks');
-    var SAY = ['Each one you tick is money you can find.', 'One leak is enough to pay for the diagnostic many times over.', 'Leaks travel together: where there are two, there are usually more.'];
+    var SAY = FR ? ['Chaque case cochée, c’est de l’argent que vous pouvez retrouver.', 'Une seule fuite suffit à payer le diagnostic plusieurs fois.', 'Les fuites voyagent ensemble : là où il y en a deux, il y en a souvent d’autres.']
+      : ['Each one you tick is money you can find.', 'One leak is enough to pay for the diagnostic many times over.', 'Leaks travel together: where there are two, there are usually more.'];
     ticks.forEach(function (t) {
       t.addEventListener('click', function () {
         var on = t.getAttribute('aria-pressed') !== 'true';
         t.setAttribute('aria-pressed', String(on)); t.closest('.leak').classList.toggle('on', on);
         var got = ticks.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; });
         dots.forEach(function (d, i) { d.classList.toggle('on', i < got.length); });
-        n.textContent = got.length ? got.length + ' of 6 happen to you.' : 'Tick the ones that happen to you.';
+        n.textContent = FR ? (got.length ? got.length + ' sur 6 vous ' + (got.length > 1 ? 'arrivent.' : 'arrive.') : 'Cochez celles qui vous arrivent.')
+          : got.length ? got.length + ' of 6 happen to you.' : 'Tick the ones that happen to you.';
         say.textContent = SAY[Math.min(got.length, 2)];
         var names = got.map(function (x) { return x.closest('.leak').querySelector('h3').textContent; });
-        wa.href = 'https://wa.me/12409750431?text=' + encodeURIComponent(names.length ? 'Hi Obiverse, I checked the six month-end leaks. These happen to us: ' + names.join(', ') + '. ' : 'Hi Obiverse, I was reading about month-end leaks. ');
+        wa.href = 'https://wa.me/12409750431?text=' + encodeURIComponent(FR
+          ? (names.length ? 'Bonjour Obiverse, j’ai vérifié les six fuites de fin de mois. Celles-ci nous arrivent : ' + names.join(', ') + '. ' : 'Bonjour Obiverse, je lisais votre article sur les fuites de fin de mois. ')
+          : names.length ? 'Hi Obiverse, I checked the six month-end leaks. These happen to us: ' + names.join(', ') + '. ' : 'Hi Obiverse, I was reading about month-end leaks. ');
       });
     });
   }
@@ -64,15 +69,19 @@
     var plans = [].slice.call(bl.querySelectorAll('[data-plan]')), care = bl.querySelector('#care');
     var K = function (k) { return bl.querySelector('[data-k="' + k + '"]'); };
     var cur = function () { var b = document.querySelector('[data-cur][aria-pressed="true"]'); return b ? b.dataset.cur : 'NGN'; };
-    var fmt = function (v, c) { return (c === 'USD' ? '$' : '\u20a6') + Math.round(v).toLocaleString('en-US'); };
+    var fmt = function (v, c) {
+      if (FR) return Math.round(v).toLocaleString('en-US').replace(/,/g, '\u00a0') + '\u00a0' + (c === 'USD' ? '$' : '\u20a6');
+      return (c === 'USD' ? '$' : '\u20a6') + Math.round(v).toLocaleString('en-US');
+    };
     var put = function (k, t) { var el = K(k); if (el.textContent !== t) { el.textContent = t; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } };
     var draw = function () {
       var c = cur(), p = plans.filter(function (b) { return b.getAttribute('aria-checked') === 'true'; })[0];
       var v = +p.getAttribute(c === 'USD' ? 'data-p-usd' : 'data-p-ngn');
       put('now', fmt(v * 0.6, c)); put('live', fmt(v * 0.4, c)); put('total', fmt(v, c));
       put('care', fmt(c === 'USD' ? 50 : 25000, c)); K('care').closest('.row').hidden = !care.checked;
-      K('go').href = '/?svc=' + p.dataset.plan + '#start';
-      K('go').textContent = p.dataset.plan === 'payments' ? 'Start this website, with payments' : 'Start this website';
+      K('go').href = (FR ? '/fr/' : '/') + '?svc=' + p.dataset.plan + '#start';
+      K('go').textContent = FR ? (p.dataset.plan === 'payments' ? 'Lancer ce site, avec paiements' : 'Lancer ce site')
+        : p.dataset.plan === 'payments' ? 'Start this website, with payments' : 'Start this website';
     };
     plans.forEach(function (b) { b.addEventListener('click', function () { plans.forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); }); draw(); }); });
     care.addEventListener('change', draw);
@@ -99,8 +108,9 @@
         var to = +b.dataset.to, s = performance.now();
         (function step(n) {
           var k = Math.min(1, (n - s) / 1400), v = to * (1 - Math.pow(1 - k, 3));
-          b.textContent = '₦' + v.toFixed(1) + 'M';
-          if (k < 1 && visible) requestAnimationFrame(step); else b.textContent = '₦' + to.toFixed(1) + 'M';
+          var m = function (x) { return FR ? x.toFixed(1).replace('.', ',') + '\u00a0M\u00a0₦' : '₦' + x.toFixed(1) + 'M'; };
+          b.textContent = m(v);
+          if (k < 1 && visible) requestAnimationFrame(step); else b.textContent = m(to);
         })(s);
       });
       feed.innerHTML = '';

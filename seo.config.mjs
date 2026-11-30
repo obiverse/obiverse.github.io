@@ -32,7 +32,7 @@ const catalogue = {
 };
 const BEE = { image: '/beewallet-icon.png', imageWidth: 512, imageHeight: 512, imageAlt: 'The BeeWallet icon' };
 
-export default {
+const site = {
   origin: 'https://obiverse.github.io',
   name: 'OBIVERSE',
   titleTemplate: '%s — OBIVERSE',
@@ -449,3 +449,33 @@ export default {
     ],
   },
 };
+
+// ── French ───────────────────────────────────────────────────────────
+// Every English page has a French twin under /fr/. seo.fr.json holds only what is French (query, title,
+// description, FAQ, card alt); the rest comes from the English entry. The pair links both ways (hreflang).
+// /fr/ and /fr/odiwan.html are written out above by hand.
+const FR = JSON.parse(readFileSync(new URL('./seo.fr.json', import.meta.url), 'utf8'));
+const CRUMB_FR = { Systems: 'Systèmes', Apps: 'Applis', 'Website design': 'Création de sites web', 'Website prices': 'Prix des sites web',
+  'Our work': 'Nos réalisations', 'Month-end leaks': 'Fuites de fin de mois', 'Obiverse App': 'Appli Obiverse', Support: 'Assistance',
+  'Privacy Policy': 'Politique de confidentialité', 'Terms of Service': 'Conditions d’utilisation', Privacy: 'Confidentialité', Terms: 'Conditions' };
+function withFrench(s) {
+  const byPath = new Map(s.pages.map((p) => [p.path, p]));
+  const twin = (path) => (path === '/' ? '/fr/' : '/fr' + path);
+  const fr = FR.map((f) => {
+    const en = byPath.get(f.en) ?? (() => { throw new Error(`seo.fr.json: no English page ${f.en}`); })();
+    const { query, title, fullTitle, ogTitle, description, graph, imageAlt, lastmod, alternates, crumbs, ...rest } = en;
+    en.alternates = { en: en.path, fr: f.path, 'x-default': en.path };
+    return {
+      ...rest, path: f.path, lang: 'fr', query: f.query, title: f.title, description: f.description,
+      ...(f.ogTitle ? { ogTitle: f.ogTitle } : {}),
+      ...(f.image ? { image: f.image, imageWidth: 1200, imageHeight: 630 } : {}),
+      ...(f.imageAlt ? { imageAlt: f.imageAlt } : {}),
+      crumbs: crumbs && crumbs.map((c, i) => i === 0 ? { name: c.name, path: '/fr/' } : { name: CRUMB_FR[c.name] ?? c.name, ...(c.path ? { path: twin(c.path) } : {}) }),
+      graph: [...(graph ?? []).filter((n) => n['@type'] !== 'FAQPage'), ...(f.faq?.length ? [faq(...f.faq)] : [])],
+      alternates: { en: en.path, fr: f.path, 'x-default': en.path },
+    };
+  });
+  return { ...s, pages: [...s.pages, ...fr] };
+}
+
+export default withFrench(site);

@@ -1,0 +1,357 @@
+[
+ {
+  "path": "/fr/app.html",
+  "en": "/app.html",
+  "query": "appli obiverse portefeuille bitcoin lightning",
+  "title": "Obiverse : portefeuille Bitcoin Lightning et identité Nostr",
+  "description": "Vos clés, votre identité, votre argent. Obiverse est un portefeuille Bitcoin Lightning avec identité souveraine et relais Nostr, en sats, en BTC ou en naira.",
+  "ogTitle": "Appli Obiverse — identité souveraine et portefeuille",
+  "imageAlt": "Le logo OBIVERSE"
+ },
+ {
+  "path": "/fr/apps/",
+  "en": "/apps/",
+  "query": "obiverse apps télécharger android",
+  "title": "Obiverse Apps : nos applis Android, un geste, vérifiées",
+  "description": "BeeWallet, Obiverse, Ngumba et oSalah pour Android, au même endroit. Installez une fois ; chaque appli s’installe ensuite d’un geste, vérifiée contre sa signature.",
+  "ogTitle": "Obiverse Apps — nos applis, un seul endroit",
+  "imageAlt": "Obiverse Apps : nos applis pour Android et iPhone, gratuites",
+  "image": "/art/og/apps-fr.jpg"
+ },
+ {
+  "path": "/fr/beewallet.html",
+  "en": "/beewallet.html",
+  "query": "beewallet portefeuille bitcoin",
+  "title": "BeeWallet : votre portefeuille Bitcoin et Lightning",
+  "description": "BeeWallet, portefeuille Bitcoin et Lightning en auto-conservation pour iPhone et Android : vos 12 mots, un Mobinumber qu’on peut payer, vos montants dans votre monnaie.",
+  "imageAlt": "L’icône BeeWallet"
+ },
+ {
+  "path": "/fr/flowledger.html",
+  "en": "/flowledger.html",
+  "query": "logiciel de gestion de stock, ventes et créances Nigeria",
+  "title": "FlowLedger : gestion du stock, des ventes et des créances",
+  "description": "Le registre du stock, des ventes, des créances et de la banque pour fabricants et distributeurs au Nigeria, sur WhatsApp. Chaque fuite classée en naira, à 21 h.",
+  "ogTitle": "FlowLedger : sachez où est passé chaque kilo et chaque naira",
+  "imageAlt": "FlowLedger : sachez où est passé chaque kilo et chaque naira. Diagnostic des fuites 100 000 ₦",
+  "image": "/art/og/flowledger-fr.jpg",
+  "faq": [
+   [
+    "À qui s’adresse FlowLedger ?",
+    "Aux entreprises qui transforment des intrants en produits et les vendent par d’autres : les fabricants, et les distributeurs et boutiques qu’ils approvisionnent. Si de la matière entre, que des marchandises sortent et que de l’argent revient, FlowLedger peut le suivre."
+   ],
+   [
+    "Pourquoi ne pas simplement me donner le prix ?",
+    "Parce que le prix n’a de sens qu’à côté de la fuite. Le diagnostic vous dit ce que la fuite vous coûte chaque mois. Ensuite, nous vous donnons deux options, clairement, et vous choisissez."
+   ]
+  ]
+ },
+ {
+  "path": "/fr/marketplace.html",
+  "en": "/marketplace.html",
+  "query": "créer une marketplace en ligne pour vendeurs",
+  "title": "Marketplace : votre propre marché en ligne, conçu pour vous",
+  "description": "Un stand avec une photo et un prix, un paiement en quelques secondes, un reçu à chaque vente. Le moteur de kwataverse.com, avec devis écrit après un appel.",
+  "ogTitle": "Marketplace : votre propre marché, en ligne",
+  "imageAlt": "Marketplace : votre propre marché, en ligne. Stands, paiements et reçus",
+  "image": "/art/og/marketplace-fr.jpg",
+  "faq": [
+   [
+    "Comment paient les acheteurs ?",
+    "Sur kwataverse.com, on paie en bitcoin, en quelques secondes, depuis n’importe où. Pour votre marché, nous convenons pendant l’appel des moyens de paiement qu’utilisent vos acheteurs, et ils figurent dans le devis écrit."
+   ],
+   [
+    "Les vendeurs ont-ils besoin d’une application ?",
+    "Non. Un stand est une page web : les vendeurs la créent sur leur téléphone et la partagent sous forme de lien."
+   ],
+   [
+    "À qui appartient-elle ?",
+    "À vous : votre nom, votre adresse, vos vendeurs. Nous l’hébergeons et nous en occupons chaque mois, et vos données restent les vôtres."
+   ]
+  ]
+ },
+ {
+  "path": "/fr/month-end-leaks.html",
+  "en": "/month-end-leaks.html",
+  "query": "stock et ventes ne concordent pas",
+  "title": "Stock, ventes et banque ne concordent pas ? Trouvez la fuite",
+  "description": "Pourquoi le stock, les ventes et la banque ne concordent pas en fin de mois : les six endroits où part l’écart, et comment vérifier chacun vous-même cette semaine.",
+  "ogTitle": "Le stock, les ventes et la banque ne concordent pas ? Voici où c’est parti",
+  "imageAlt": "Le stock, les ventes et la banque ne concordent pas ? Six vérifications à faire cette semaine",
+  "image": "/art/og/month-end-leaks-fr.jpg",
+  "faq": [
+   [
+    "Pourquoi mon stock et mes ventes ne concordent-ils pas en fin de mois ?",
+    "Parce que quelque chose a enfreint l’une de deux lois : chaque kilogramme va quelque part, et chaque naira va quelque part. En général, c’est l’une de six choses : de la matière offerte, de la matière inexpliquée, du stock qui a bougé, de l’argent dû depuis trop longtemps, de l’argent jamais arrivé, ou des ventes sans papier."
+   ],
+   [
+    "Est-ce du vol ?",
+    "Pas toujours. Des produits plus lourds que le standard, des ventes sans papier et des paiements enregistrés mais jamais déposés en banque ressemblent tous, eux aussi, à de l’argent manquant. Les vérifications ci-dessus vous disent de quoi il s’agit."
+   ],
+   [
+    "Combien de temps dure un diagnostic des fuites ?",
+    "2 à 3 heures, avec les documents que vous tenez déjà : relevés bancaires, ventes, expéditions, stock et paiements. Il coûte 100 000 ₦ et il est entièrement déduit de la mise en place si vous continuez dans les 30 jours."
+   ]
+  ]
+ },
+ {
+  "path": "/fr/ngumba-privacy.html",
+  "en": "/ngumba-privacy.html",
+  "query": "ngumba politique de confidentialité",
+  "title": "Politique de confidentialité de Ngumba",
+  "description": "Ngumba ne collecte rien. Vos documents restent sur votre téléphone. Ni compte ni serveur : personne ne détient rien de ce qui est à vous.",
+  "imageAlt": "L’emblème OBIVERSE"
+ },
+ {
+  "path": "/fr/ngumba-terms.html",
+  "en": "/ngumba-terms.html",
+  "query": "ngumba conditions d’utilisation",
+  "title": "Conditions d’utilisation de Ngumba",
+  "description": "Les conditions d’utilisation de Ngumba, l’appli pour numériser et facturer. Elle est gratuite, sans compte, et les documents que vous créez vous appartiennent.",
+  "imageAlt": "L’emblème OBIVERSE"
+ },
+ {
+  "path": "/fr/ngumba.html",
+  "en": "/ngumba.html",
+  "query": "appli scanner de documents et facturation",
+  "title": "Ngumba : scanner de documents et appli de facturation",
+  "description": "Le centre d’affaires dans votre poche : scanner, facturer, signer, classer, gratuitement. Pas de compte, rien d’envoyé en ligne : tout reste sur votre téléphone.",
+  "ogTitle": "Ngumba — scanner, facturer, signer, classer",
+  "imageAlt": "Le logo OBIVERSE"
+ },
+ {
+  "path": "/fr/osalah-privacy.html",
+  "en": "/osalah-privacy.html",
+  "query": "osalah politique de confidentialité",
+  "title": "Politique de confidentialité d’oSalah",
+  "description": "Avec oSalah, vos données restent sur votre appareil : pas de compte, pas de suivi, pas de publicité. La position sert aux heures de prière et à la Qibla.",
+  "imageAlt": "L’emblème OBIVERSE"
+ },
+ {
+  "path": "/fr/osalah-support.html",
+  "en": "/osalah-support.html",
+  "query": "osalah assistance aide",
+  "title": "Assistance oSalah : aide et FAQ",
+  "description": "Aide pour oSalah : heures de prière, boussole de Qibla, lecteur du Coran, compteur de dhikr et zakat. Réponses aux questions fréquentes et contact.",
+  "imageAlt": "L’emblème OBIVERSE"
+ },
+ {
+  "path": "/fr/osalah.html",
+  "en": "/osalah.html",
+  "query": "appli heures de prière qibla coran hors ligne",
+  "title": "oSalah : heures de prière, Qibla et Coran, hors ligne",
+  "description": "Votre compagnon musulman au quotidien : heures de prière, boussole de Qibla, Coran, compteur de dhikr, zakat et 99 Noms d’Allah. Hors ligne, sans publicité.",
+  "ogTitle": "oSalah — heures de prière, Qibla et Coran",
+  "imageAlt": "Le logo OBIVERSE"
+ },
+ {
+  "path": "/fr/privacy.html",
+  "en": "/privacy.html",
+  "query": "politique de confidentialité obiverse",
+  "title": "Politique de confidentialité d’Obiverse",
+  "description": "Comment OBIVERSE protège vos données : vos clés, vos données, vos règles. Ce que l’application Obiverse stocke, où, et ce qui ne quitte jamais votre appareil.",
+  "imageAlt": "L’emblème OBIVERSE"
+ },
+ {
+  "path": "/fr/support.html",
+  "en": "/support.html",
+  "query": "assistance application obiverse",
+  "title": "Assistance de l’application Obiverse",
+  "description": "Aide pour l’application Obiverse : réponses aux questions fréquentes, dépannage du portefeuille et de l’identité, et comment joindre l’équipe.",
+  "imageAlt": "L’emblème OBIVERSE"
+ },
+ {
+  "path": "/fr/systems/",
+  "en": "/systems/",
+  "query": "logiciels de gestion pour entreprises en afrique",
+  "title": "Des systèmes à vous : logiciels de gestion pour l’Afrique",
+  "description": "FlowLedger, oDiwan, sites web et marketplaces : des systèmes construits et en marche. Voyez d’abord, puis payez 60 % pour commencer et 40 % une fois en ligne.",
+  "ogTitle": "Des systèmes à vous — voyez-le fonctionner, ensuite il est à vous",
+  "imageAlt": "Des systèmes à vous : FlowLedger, oDiwan, sites web et marketplaces",
+  "image": "/art/og/systems-fr.jpg"
+ },
+ {
+  "path": "/fr/terms.html",
+  "en": "/terms.html",
+  "query": "conditions d’utilisation obiverse",
+  "title": "Conditions d’utilisation d’Obiverse",
+  "description": "Les conditions d’utilisation de la plateforme OBIVERSE et de l’application Obiverse. Informatique souveraine : vous détenez vos clés, et la responsabilité qui va avec.",
+  "imageAlt": "L’emblème OBIVERSE"
+ },
+ {
+  "path": "/fr/website-cost.html",
+  "en": "/website-cost.html",
+  "query": "combien coûte un site web au Nigeria",
+  "title": "Combien coûte un site web au Nigeria ? Prix 2026",
+  "description": "Chez nous, un site d’entreprise coûte 400 000 ₦, 800 000 ₦ avec paiement en ligne, et 25 000 ₦ par mois. Ce que ce prix comprend, et quoi demander avant de payer.",
+  "ogTitle": "Combien coûte un site web au Nigeria ?",
+  "imageAlt": "Combien coûte un site web au Nigeria ? 400 000 ₦, 800 000 ₦, 25 000 ₦ par mois",
+  "image": "/art/og/website-cost-fr.jpg",
+  "faq": [
+   [
+    "Combien coûte un site web au Nigeria ?",
+    "Chez nous, 400 000 ₦ pour un site d’entreprise de plusieurs pages, 800 000 ₦ avec paiement en ligne, et 25 000 ₦ par mois pour l’hébergement, le nom de domaine, les mises à jour mensuelles et l’assistance."
+   ],
+   [
+    "Combien de temps faut-il pour le réaliser ?",
+    "La plupart des sites sont conçus, réalisés et mis en ligne en 7 jours. Les projets complexes, avec des fonctions sur mesure, prennent 14 jours."
+   ],
+   [
+    "Un site web peut-il coûter moins de 400 000 ₦ ?",
+    "Nous ne faisons jamais de remise, mais nous pouvons réduire le périmètre. Dites-nous ce dont vous avez besoin et nous chiffrons ce travail plus petit."
+   ],
+   [
+    "Y a-t-il des frais chaque année ?",
+    "L’hébergement et le nom de domaine se renouvellent chaque année. Notre formule de maintenance couvre l’hébergement, le nom de domaine, les mises à jour mensuelles et l’assistance pour 25 000 ₦ par mois."
+   ]
+  ]
+ },
+ {
+  "path": "/fr/website-design.html",
+  "en": "/website-design.html",
+  "query": "création de site web au Nigeria",
+  "title": "Création de site web au Nigeria, en ligne en 7 jours",
+  "description": "Des sites d’entreprise trouvés sur Google et à un clic de WhatsApp, mis en ligne en 7 jours : 400 000 ₦ au Nigeria, 1 000 $ ailleurs. 60 % au démarrage.",
+  "imageAlt": "Un site web qui vous amène des clients, à partir de 400 000 ₦, en ligne en 7 jours",
+  "image": "/art/og/websites-fr.jpg",
+  "faq": [
+   [
+    "Combien coûte un site web ?",
+    "400 000 ₦ au Nigeria, 1 000 $ ailleurs, pour un site d’entreprise de plusieurs pages avec identité visuelle, référencement (SEO), Google Maps, bouton WhatsApp et mise en place de l’hébergement. Pour 800 000 ₦ ou 2 000 $, vous avez en plus un design sur mesure, les paiements, un espace d’administration et des statistiques de visite. La maintenance après la mise en ligne coûte 25 000 ₦ ou 50 $ par mois."
+   ],
+   [
+    "Combien de temps faut-il ?",
+    "La plupart des sites sont conçus, réalisés et mis en ligne en 7 jours. Les projets complexes, avec des fonctions sur mesure, prennent 14 jours."
+   ],
+   [
+    "Comment se passe le paiement ?",
+    "60 % au démarrage et 40 % à la mise en ligne, quand le site est en ligne et utilisé. La maintenance est facturée chaque mois, d’avance."
+   ]
+  ]
+ },
+ {
+  "path": "/fr/website-designer-calabar.html",
+  "en": "/website-designer-calabar.html",
+  "query": "création de site web à Calabar",
+  "title": "Création de site web à Calabar : en ligne en 7 jours",
+  "description": "Des sites web pour les entreprises de Calabar et du Cross River, trouvés sur Google et Google Maps, à un clic de WhatsApp. À partir de 400 000 ₦, en ligne en 7 jours.",
+  "ogTitle": "Un site web pour votre entreprise de Calabar, en ligne en 7 jours",
+  "imageAlt": "Un site web pour votre entreprise de Calabar, en ligne en 7 jours, à partir de 400 000 ₦",
+  "image": "/art/og/calabar-fr.jpg",
+  "faq": [
+   [
+    "Travaillez-vous avec des entreprises de Calabar ?",
+    "Oui. Nous réalisons des sites pour des entreprises de Calabar et de tout l’État de Cross River ; OGA PLASTIC, à Ugep, en fait partie. Nous travaillons avec vous sur WhatsApp et par téléphone."
+   ],
+   [
+    "Combien de temps faut-il ?",
+    "La plupart des sites sont conçus, réalisés et mis en ligne en 7 jours. Les projets complexes, avec des fonctions sur mesure, prennent 14 jours."
+   ],
+   [
+    "Les gens trouveront-ils mon entreprise sur Google ?",
+    "Chaque site inclut le référencement (SEO) et Google Maps, pour que les personnes qui cherchent ce que vous vendez puissent vous trouver."
+   ],
+   [
+    "Comment se passe le paiement ?",
+    "60 % au démarrage et 40 % à la mise en ligne, quand le site est en ligne et utilisé. La maintenance coûte 25 000 ₦ par mois, facturés d’avance."
+   ]
+  ]
+ },
+ {
+  "path": "/fr/work/",
+  "en": "/work/",
+  "query": "réalisations sites web et plateformes Obiverse",
+  "title": "Nos réalisations : sites web et plateformes en ligne",
+  "description": "Quinze systèmes créés : des sites pour OGA PLASTIC et Arteduxcel, des plateformes pour Jawa et Style De Vie, FlowLedger, oDiwan, et nos propres produits et applis.",
+  "ogTitle": "Des systèmes que nous avons créés, en ligne aujourd’hui",
+  "imageAlt": "Des systèmes que nous avons créés, en ligne aujourd’hui : sites web, plateformes et produits d’Obiverse",
+  "image": "/art/og/work-fr.jpg"
+ },
+ {
+  "path": "/fr/work/9scroll.html",
+  "en": "/work/9scroll.html",
+  "query": "mémoire chiffrée pour l’IA",
+  "title": "9scroll : une mémoire chiffrée pour l’IA",
+  "description": "9scroll, notre propre produit : une mémoire durable pour l’IA, scellée avec une clé que vous seul détenez. Compatible avec Claude, ChatGPT et tout ce qui viendra ensuite.",
+  "ogTitle": "9scroll : une mémoire pour l’IA, dans un coffre que vous seul pouvez ouvrir",
+  "imageAlt": "Le site 9scroll.com, créé par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/9scroll-fr.jpg"
+ },
+ {
+  "path": "/fr/work/arteduxcel.html",
+  "en": "/work/arteduxcel.html",
+  "query": "site web pour un distributeur de technologie en Afrique",
+  "title": "Site web pour un distributeur de technologie en Afrique",
+  "description": "Le site créé pour Arteduxcel : du matériel technologique américain pour les entreprises en Afrique, quatre étapes de la demande à la livraison, devis sur WhatsApp.",
+  "imageAlt": "Le site arteduxcel.com, créé par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/arteduxcel-fr.jpg"
+ },
+ {
+  "path": "/fr/work/jawacard.html",
+  "en": "/work/jawacard.html",
+  "query": "plateforme carte carburant Cameroun",
+  "title": "La plateforme d’une carte carburant au Cameroun",
+  "description": "Jawa, carte carburant pour les conducteurs au Cameroun, tourne sur la plateforme que nous avons créée : français et anglais, un relevé par plein, un espace membre.",
+  "imageAlt": "Le site jawacard.com, sur la plateforme créée par Obiverse",
+  "image": "/art/og/jawacard-fr.jpg"
+ },
+ {
+  "path": "/fr/work/kwataverse.html",
+  "en": "/work/kwataverse.html",
+  "query": "vendre depuis son statut WhatsApp",
+  "title": "kwataverse : vendre depuis votre statut WhatsApp",
+  "description": "kwataverse, notre propre marketplace : créez un étal à partir d’une photo, d’un prix et de votre numéro, soyez payé en quelques secondes, avec un reçu infalsifiable.",
+  "ogTitle": "kwataverse : le statut WhatsApp qui vous paie",
+  "imageAlt": "La marketplace kwataverse.com, créée par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/kwataverse-fr.jpg"
+ },
+ {
+  "path": "/fr/work/letterverse.html",
+  "en": "/work/letterverse.html",
+  "query": "bibliothèque gratuite pour bâtisseurs",
+  "title": "The Letterverse : une bibliothèque gratuite pour bâtisseurs",
+  "description": "Notre bibliothèque gratuite : plus de 50 traités et 1 900 lettres sur la technologie, la science, l’argent et l’entreprise, à partir des principes premiers.",
+  "ogTitle": "The Letterverse : une bibliothèque gratuite pour les bâtisseurs",
+  "imageAlt": "La bibliothèque Letterverse, créée par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/letterverse-fr.jpg"
+ },
+ {
+  "path": "/fr/work/ngumba.html",
+  "en": "/work/ngumba.html",
+  "query": "centre d’affaires dans votre poche",
+  "title": "Ngumba : le centre d’affaires dans votre poche",
+  "description": "Scannez, facturez et gardez chaque papier sur votre téléphone, faites un PDF sur le web sans rien mettre en ligne, et tenez les comptes en équipe avec le Desk.",
+  "ogTitle": "Ngumba : le centre d’affaires dans votre poche",
+  "imageAlt": "Le site ngumba.com, créé par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/ngumba-fr.jpg"
+ },
+ {
+  "path": "/fr/work/ogaplastic.html",
+  "en": "/work/ogaplastic.html",
+  "query": "site web pour un fabricant au Nigeria",
+  "title": "Site web pour un fabricant de citernes au Nigeria",
+  "description": "Le site que nous avons créé pour OGA PLASTIC, fabricant de citernes et de poubelles dans l’État de Cross River : produits, usine, 23 distributeurs, devis sur WhatsApp.",
+  "imageAlt": "Le site ogaplastic.com, créé par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/ogaplastic-fr.jpg"
+ },
+ {
+  "path": "/fr/work/shop.html",
+  "en": "/work/shop.html",
+  "query": "boutique en ligne avec commande sur WhatsApp",
+  "title": "Obiverse Shop : boutique en ligne, commande sur WhatsApp",
+  "description": "Notre boutique en ligne : sandales, parfums et chaises à louer. Le client envoie son panier sur WhatsApp d’un geste ; chaque commande porte un lien de vérification.",
+  "ogTitle": "Obiverse Shop : un panier qui se conclut sur WhatsApp",
+  "imageAlt": "La boutique Obiverse, créée par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/shop-fr.jpg"
+ },
+ {
+  "path": "/fr/work/styledevie.html",
+  "en": "/work/styledevie.html",
+  "query": "plateforme de membres pour un réseau africain",
+  "title": "Plateforme de membres pour un réseau panafricain",
+  "description": "La plateforme créée pour Style De Vie, là où la diplomatie rencontre l’investissement : demandes d’adhésion, connexion des membres, un journal et le parrainage.",
+  "ogTitle": "La plateforme de Style De Vie",
+  "imageAlt": "La plateforme styledevie.net, créée par Obiverse, sur un ordinateur et un téléphone",
+  "image": "/art/og/styledevie-fr.jpg"
+ }
+]

@@ -48,6 +48,10 @@ nav a.nl{font:600 15px var(--f);letter-spacing:.06em;color:var(--t);text-decorat
 nav a.nl:hover{color:var(--gold)}
 nav .btn{padding:10px 18px;font-size:14px;margin-left:6px}
 .theme{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--gold);font-size:15px;margin-left:6px}
+nav a.lang{display:inline-flex;align-items:center;gap:2px;margin:0 8px;padding:3px;border:1px solid var(--line);border-radius:999px;font:700 12px var(--f);letter-spacing:.08em;text-decoration:none;color:var(--td);flex:none}
+nav a.lang b,nav a.lang span{padding:4px 8px;border-radius:999px;line-height:1}
+nav a.lang b{background:var(--gold);color:#fff}
+nav a.lang:hover span{color:var(--gold)}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;padding:88px 0 64px}
@@ -249,7 +253,11 @@ nav a.nl[aria-current="page"]{color:var(--tb)}
 @media(max-width:400px){
   .logo{letter-spacing:.14em;font-size:15px}
   nav .btn{padding:9px 12px;font-size:12px;margin-left:0}
+  nav a.lang{margin:0 6px 0 auto}
+  nav a.lang b,nav a.lang span{padding:4px 6px}
 }
+header nav .btn{white-space:nowrap}
+@media(max-width:370px){.logo{font-size:0;gap:0}}
 @media(prefers-reduced-motion:reduce){.ind,.sheet,.sheet a.go-to,.menu i,.sheet .foot{transition:none}}
 
 /* Pictures first. One promise, one picture, three steps, one button; the rest folds under "The details".
@@ -950,3 +958,5 @@ footer h4{color:#e3a548}
 /* The footer closes the page in warm espresso rather than night. */
 :root:not([data-theme="dark"]) footer{--bg:#2b1d12;background:#2b1d12;--line:rgba(245,225,200,.12);--t:#d6c3a8;--td:#a8957c}
 :root:not([data-theme="dark"]) .os-tabs [aria-selected="true"] .short{color:var(--tb)}
+:root:not([data-theme="dark"]) .filters button:not([aria-pressed="true"]){background:var(--card);color:var(--t)}
+:root:not([data-theme="dark"]) .filters button:not([aria-pressed="true"]) b{background:var(--card2)}
