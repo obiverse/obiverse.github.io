@@ -266,7 +266,7 @@ export default {
     {
       path: '/work/', query: 'websites and platforms built by obiverse', title: 'Our Work: Websites and Platforms, Live Today',
       ogTitle: 'Systems we built, live today',
-      description: 'Ten systems we built, all live: sites for OGA PLASTIC and Arteduxcel, platforms for Jawa and Style De Vie, and our own Shop, Ngumba, kwataverse, Letterverse and more.',
+      description: 'Thirteen systems we built, all live: sites for OGA PLASTIC and Arteduxcel, platforms for Jawa and Style De Vie, and our own shop, library, apps and more.',
       entities: ['websites', 'studio'], crumbs: [home, { name: 'Our work' }], priority: '0.9',
       image: '/art/og/work.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Systems we built, live today: websites, platforms and products by Obiverse',
     },
