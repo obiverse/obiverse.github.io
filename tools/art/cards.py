@@ -27,6 +27,8 @@ CARDS = {
     'work': ('case-styledevie', 'Our work', 'Systems we built, live today.', 'Websites · Platforms · Our products'),
     'styledevie': ('case-styledevie', 'Our work · Pan-African', 'The platform behind Style De Vie.', 'styledevie.net · platform by Obiverse'),
     'kwataverse': ('case-kwataverse', 'Our product', 'The WhatsApp status that pays you.', 'kwataverse.com · built by Obiverse'),
+    'shop': ('case-shop', 'Our product · Online shop', 'A cart that closes on WhatsApp.', 'Slippers · perfumes · chairs to rent'),
+    'letterverse': ('case-letterverse', 'Our product · Learning library', 'A free library for builders.', 'Over 50 treatises · reads offline'),
     '9scroll': ('case-9scroll', 'Our product', 'Memory for AI, in a vault only you can open.', '9scroll.com · built by Obiverse'),
     'odiwan': ('odiwan-en', 'oDiwan · Estate stewardship', 'Everything you own, in one register.', 'Hotel · Mall · Land · Vehicles · EN/FR'),
     'odiwan-fr': ('odiwan-fr', 'oDiwan · Gestion de patrimoine', 'Tout ce que vous possédez, dans un seul registre.', 'Hôtel · Commerces · Terrains · FCFA'),

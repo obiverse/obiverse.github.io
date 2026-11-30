@@ -266,9 +266,9 @@ export default {
     {
       path: '/work/', query: 'websites and platforms built by obiverse', title: 'Our Work: Websites and Platforms, Live Today',
       ogTitle: 'Systems we built, live today',
-      description: 'Six systems we built, all live: websites for OGA PLASTIC and Arteduxcel, the platforms behind Jawa and Style De Vie, and our own kwataverse and 9scroll.',
+      description: 'Eight systems we built, all live: websites for OGA PLASTIC and Arteduxcel, platforms for Jawa and Style De Vie, and our own shop, kwataverse, the Letterverse and 9scroll.',
       entities: ['websites', 'studio'], crumbs: [home, { name: 'Our work' }], priority: '0.9',
-      image: '/art/og/work.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Systems we built, live today: six websites and platforms by Obiverse',
+      image: '/art/og/work.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Systems we built, live today: websites, platforms and products by Obiverse',
     },
     {
       path: '/work/styledevie.html', query: 'membership platform for an african network', title: 'Membership Platform for a Pan-African Network',
@@ -283,6 +283,20 @@ export default {
       description: 'kwataverse, our own marketplace: make a stall from a photo, a price and your number, get paid in seconds, with a receipt nobody can fake.',
       entities: ['studio'], crumbs: [home, { name: 'Our work', path: '/work/' }, { name: 'kwataverse' }], priority: '0.7',
       image: '/art/og/kwataverse.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'The kwataverse.com marketplace, built by Obiverse, on a laptop and a phone',
+    },
+    {
+      path: '/work/shop.html', query: 'online shop that orders on whatsapp', title: 'Obiverse Shop: An Online Shop That Orders on WhatsApp',
+      ogTitle: 'Obiverse Shop: a cart that closes on WhatsApp',
+      description: 'Our own online shop: slippers, perfumes and chairs to rent. Customers send the cart on WhatsApp in one tap, and every order carries a verify link.',
+      entities: ['studio'], crumbs: [home, { name: 'Our work', path: '/work/' }, { name: 'Obiverse Shop' }], priority: '0.7',
+      image: '/art/og/shop.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'The Obiverse Shop, built by Obiverse, on a laptop and a phone',
+    },
+    {
+      path: '/work/letterverse.html', query: 'free library for builders', title: 'The Letterverse: A Free Library for Builders',
+      ogTitle: 'The Letterverse: a free library for builders',
+      description: 'Our own free library: over 50 treatises and 1,900 letters teaching technology, science, money and enterprise from first principles. Reads offline.',
+      entities: ['studio'], crumbs: [home, { name: 'Our work', path: '/work/' }, { name: 'The Letterverse' }], priority: '0.7',
+      image: '/art/og/letterverse.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'The Letterverse library, built by Obiverse, on a laptop and a phone',
     },
     {
       path: '/work/9scroll.html', query: 'encrypted memory for ai', title: '9scroll: Encrypted Memory for AI',
@@ -392,7 +406,7 @@ export default {
     about: 'Obiverse LLC. Contact: obiversellc@gmail.com, WhatsApp +1 240 975 0431.\n\nWebsites we built that are live: ogaplastic.com (a water tank manufacturer in Nigeria) and arteduxcel.com (technology procurement for businesses across Africa). We also built the platform behind jawacard.com (a fuel card for drivers in Cameroon), whose site was designed by JUJUMAKE. We built the platform behind styledevie.net (a Pan-African membership network for diplomacy and investment). Our own products include kwataverse.com (a marketplace: sell from your WhatsApp status, get paid in seconds) and 9scroll.com (encrypted memory for AI).',
     sections: [
       { title: 'What we do', links: ['/', '/systems/', ...SYSTEMS.map((x) => x.page), '/fr/odiwan.html', '/month-end-leaks.html', '/website-cost.html', '/website-designer-calabar.html'] },
-      { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/kwataverse.html', '/work/9scroll.html'] },
+      { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/shop.html', '/work/kwataverse.html', '/work/letterverse.html', '/work/9scroll.html'] },
       { title: 'Apps', links: ['/apps/', '/beewallet.html', '/app.html', '/ngumba.html', '/osalah.html'] },
       { title: 'Support and policies', links: ['/support.html', '/osalah-support.html', '/privacy.html', '/terms.html', '/ngumba-privacy.html', '/ngumba-terms.html', '/osalah-privacy.html'] },
     ],
