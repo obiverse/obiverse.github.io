@@ -84,6 +84,12 @@
     nav.insertBefore(sw, nav.querySelector('.btn') || nav.firstChild);
   }
 
+  /* A long header button keeps its words on wide screens and the menu; phones see a short one, same link */
+  var cta0 = nav.querySelector('.btn');
+  if (cta0 && cta0.textContent.trim().length > 12) {
+    cta0.innerHTML = '<span class="cta-long">' + cta0.innerHTML + '</span><span class="cta-short" aria-hidden="true">' + (FR ? 'Nous \u00e9crire' : 'Talk to us') + '</span>';
+  }
+
   /* Phone and tablet: the sheet */
   var cta = nav.querySelector('.btn'), theme = nav.querySelector('.theme');
   var btn = document.createElement('button');
