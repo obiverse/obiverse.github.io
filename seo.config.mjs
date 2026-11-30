@@ -16,7 +16,15 @@ const CARD = { image: '/og-obiverse.png', imageWidth: 1200, imageHeight: 630, im
 // FAQPage nodes: answer engines read them (Google shows no snippet). Keep each answer the page's visible text.
 const faq = (...qa) => ({ '@type': 'FAQPage', mainEntity: qa.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) });
 // What we sell (tools/systems.mjs writes /systems/ from it): the catalogue's ItemList comes from the same file.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+// The Letterverse (github.com/obiverse/wasmverse, served at /wasmverse/) writes its own llms.txt from its
+// manifest, one line per book page. Read from the sibling checkout, so the root llms.txt links every book
+// and a new book appears here on the next `node tools/seo.mjs`. Without the checkout: the library and its llms.txt.
+const LV_LLMS = new URL('../wasmverse/docs/llms.txt', import.meta.url);
+const LETTERVERSE_BOOKS = existsSync(LV_LLMS)
+  ? [...readFileSync(LV_LLMS, 'utf8').matchAll(/^- \[(.+?)\]\((https:\/\/obiverse\.github\.io\/wasmverse\/books\/[^)]+)\)(?::\s*(.*))?$/gm)]
+      .map(([, title, url, note]) => ({ title: title.replace(/\\([[\]])/g, '$1'), url, ...(note ? { note } : {}) }))
+  : [];
 const { systems: SYSTEMS } = JSON.parse(readFileSync(new URL('./systems.json', import.meta.url), 'utf8'));
 const catalogue = {
   '@type': 'ItemList', name: 'Systems you can own',
@@ -415,6 +423,11 @@ export default {
       { title: 'What we do', links: ['/', '/systems/', ...SYSTEMS.map((x) => x.page), '/fr/odiwan.html', '/month-end-leaks.html', '/website-cost.html', '/website-designer-calabar.html'] },
       { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/shop.html', '/work/ngumba.html', '/work/kwataverse.html', '/work/letterverse.html', '/work/9scroll.html'] },
       { title: 'Apps', links: ['/apps/', '/beewallet.html', '/app.html', '/ngumba.html', '/osalah.html'] },
+      { title: `The Letterverse: our free library${LETTERVERSE_BOOKS.length ? ` (${LETTERVERSE_BOOKS.length} books)` : ''}`, links: [
+        { url: 'https://obiverse.github.io/wasmverse/', title: 'The Letterverse', note: 'a free library teaching technology, science, money and enterprise from first principles; reads offline' },
+        { url: 'https://obiverse.github.io/wasmverse/llms.txt', title: 'The Letterverse llms.txt', note: 'every book, by wing' },
+        ...LETTERVERSE_BOOKS,
+      ] },
       { title: 'Support and policies', links: ['/support.html', '/osalah-support.html', '/privacy.html', '/terms.html', '/ngumba-privacy.html', '/ngumba-terms.html', '/osalah-privacy.html'] },
     ],
   },
