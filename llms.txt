@@ -21,12 +21,13 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 
 ## Our work
 
-- [Our Work: Websites and Platforms, Live Today](https://obiverse.github.io/work/): Eight systems we built, all live: websites for OGA PLASTIC and Arteduxcel, platforms for Jawa and Style De Vie, and our own shop, kwataverse, the Letterverse and 9scroll.
+- [Our Work: Websites and Platforms, Live Today](https://obiverse.github.io/work/): Ten systems we built, all live: sites for OGA PLASTIC and Arteduxcel, platforms for Jawa and Style De Vie, and our own Shop, Ngumba, kwataverse, Letterverse and more.
 - [Website for a Water Tank Manufacturer in Nigeria](https://obiverse.github.io/work/ogaplastic.html): The website we built for OGA PLASTIC, a water tank and waste bin maker in Cross River State: products, factory, 23 distributors, quotes on WhatsApp.
 - [The Platform Behind a Fuel Card in Cameroon](https://obiverse.github.io/work/jawacard.html): Jawa, a fuel card for drivers in Cameroon, runs on the platform we built: French and English, how the card works, a statement for every fill-up, a member area.
 - [Membership Platform for a Pan-African Network](https://obiverse.github.io/work/styledevie.html): The platform we built for Style De Vie, where diplomacy meets investment: membership applications, a member sign-in, a journal and sponsorship enquiries.
 - [Website for a Technology Distributor in Africa](https://obiverse.github.io/work/arteduxcel.html): The website we built for Arteduxcel: U.S. technology sourced for businesses across Africa, four steps from enquiry to delivery, quotes on WhatsApp.
 - [Obiverse Shop: An Online Shop That Orders on WhatsApp](https://obiverse.github.io/work/shop.html): Our own online shop: slippers, perfumes and chairs to rent. Customers send the cart on WhatsApp in one tap, and every order carries a verify link.
+- [Ngumba: The Business Centre in Your Pocket](https://obiverse.github.io/work/ngumba.html): Our own product: scan, invoice and keep every paper on your phone, make a PDF on the web with nothing uploaded, and run the books as a team on the Desk.
 - [kwataverse: Sell From Your WhatsApp Status](https://obiverse.github.io/work/kwataverse.html): kwataverse, our own marketplace: make a stall from a photo, a price and your number, get paid in seconds, with a receipt nobody can fake.
 - [The Letterverse: A Free Library for Builders](https://obiverse.github.io/work/letterverse.html): Our own free library: over 50 treatises and 1,900 letters teaching technology, science, money and enterprise from first principles. Reads offline.
 - [9scroll: Encrypted Memory for AI](https://obiverse.github.io/work/9scroll.html): 9scroll, our own product: a lasting memory for AI, sealed with a key only you hold. Works with Claude, ChatGPT and whatever comes next.

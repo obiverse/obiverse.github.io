@@ -29,6 +29,7 @@ CARDS = {
     'kwataverse': ('case-kwataverse', 'Our product', 'The WhatsApp status that pays you.', 'kwataverse.com · built by Obiverse'),
     'shop': ('case-shop', 'Our product · Online shop', 'A cart that closes on WhatsApp.', 'Slippers · perfumes · chairs to rent'),
     'letterverse': ('case-letterverse', 'Our product · Learning library', 'A free library for builders.', 'Over 50 treatises · reads offline'),
+    'ngumba': ('case-ngumba', 'Our product · Business papers', 'The business centre in your pocket.', 'ngumba.com · nothing uploaded'),
     '9scroll': ('case-9scroll', 'Our product', 'Memory for AI, in a vault only you can open.', '9scroll.com · built by Obiverse'),
     'odiwan': ('odiwan-en', 'oDiwan · Estate stewardship', 'Everything you own, in one register.', 'Hotel · Mall · Land · Vehicles · EN/FR'),
     'odiwan-fr': ('odiwan-fr', 'oDiwan · Gestion de patrimoine', 'Tout ce que vous possédez, dans un seul registre.', 'Hôtel · Commerces · Terrains · FCFA'),

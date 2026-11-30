@@ -266,7 +266,7 @@ export default {
     {
       path: '/work/', query: 'websites and platforms built by obiverse', title: 'Our Work: Websites and Platforms, Live Today',
       ogTitle: 'Systems we built, live today',
-      description: 'Eight systems we built, all live: websites for OGA PLASTIC and Arteduxcel, platforms for Jawa and Style De Vie, and our own shop, kwataverse, the Letterverse and 9scroll.',
+      description: 'Ten systems we built, all live: sites for OGA PLASTIC and Arteduxcel, platforms for Jawa and Style De Vie, and our own Shop, Ngumba, kwataverse, Letterverse and more.',
       entities: ['websites', 'studio'], crumbs: [home, { name: 'Our work' }], priority: '0.9',
       image: '/art/og/work.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Systems we built, live today: websites, platforms and products by Obiverse',
     },
@@ -290,6 +290,13 @@ export default {
       description: 'Our own online shop: slippers, perfumes and chairs to rent. Customers send the cart on WhatsApp in one tap, and every order carries a verify link.',
       entities: ['studio'], crumbs: [home, { name: 'Our work', path: '/work/' }, { name: 'Obiverse Shop' }], priority: '0.7',
       image: '/art/og/shop.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'The Obiverse Shop, built by Obiverse, on a laptop and a phone',
+    },
+    {
+      path: '/work/ngumba.html', query: 'business centre in your pocket', title: 'Ngumba: The Business Centre in Your Pocket',
+      ogTitle: 'Ngumba: the business centre in your pocket',
+      description: 'Our own product: scan, invoice and keep every paper on your phone, make a PDF on the web with nothing uploaded, and run the books as a team on the Desk.',
+      entities: ['studio', 'ngumba'], crumbs: [home, { name: 'Our work', path: '/work/' }, { name: 'Ngumba' }], priority: '0.7',
+      image: '/art/og/ngumba.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'The ngumba.com site, built by Obiverse, on a laptop and a phone',
     },
     {
       path: '/work/letterverse.html', query: 'free library for builders', title: 'The Letterverse: A Free Library for Builders',
@@ -406,7 +413,7 @@ export default {
     about: 'Obiverse LLC. Contact: obiversellc@gmail.com, WhatsApp +1 240 975 0431.\n\nWebsites we built that are live: ogaplastic.com (a water tank manufacturer in Nigeria) and arteduxcel.com (technology procurement for businesses across Africa). We also built the platform behind jawacard.com (a fuel card for drivers in Cameroon), whose site was designed by JUJUMAKE. We built the platform behind styledevie.net (a Pan-African membership network for diplomacy and investment). Our own products include kwataverse.com (a marketplace: sell from your WhatsApp status, get paid in seconds) and 9scroll.com (encrypted memory for AI).',
     sections: [
       { title: 'What we do', links: ['/', '/systems/', ...SYSTEMS.map((x) => x.page), '/fr/odiwan.html', '/month-end-leaks.html', '/website-cost.html', '/website-designer-calabar.html'] },
-      { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/shop.html', '/work/kwataverse.html', '/work/letterverse.html', '/work/9scroll.html'] },
+      { title: 'Our work', links: ['/work/', '/work/ogaplastic.html', '/work/jawacard.html', '/work/styledevie.html', '/work/arteduxcel.html', '/work/shop.html', '/work/ngumba.html', '/work/kwataverse.html', '/work/letterverse.html', '/work/9scroll.html'] },
       { title: 'Apps', links: ['/apps/', '/beewallet.html', '/app.html', '/ngumba.html', '/osalah.html'] },
       { title: 'Support and policies', links: ['/support.html', '/osalah-support.html', '/privacy.html', '/terms.html', '/ngumba-privacy.html', '/ngumba-terms.html', '/osalah-privacy.html'] },
     ],
