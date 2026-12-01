@@ -29,20 +29,20 @@
       "ios": "https://apps.apple.com/us/app/beewallet-civil-hive/id6758224958",
       "apk": {
         "arm64-v8a": {
-          "code": 1072001,
-          "url": "https://github.com/obiverse/obiverse.github.io/releases/download/beewallet-v1.7.0/beewallet-1.7.0-arm64-v8a.apk",
-          "sha256": "89fd5b93c0ca4d9574d1c9a16e295d42de8f24e00999e59a902ce640b0fdbb67",
-          "size": 63900660
+          "code": 1072102,
+          "url": "https://github.com/obiverse/obiverse.github.io/releases/download/beewallet-v1.7.1/beewallet-1.7.1-arm64-v8a.apk",
+          "sha256": "a0dba93d780fa422c8b26dd70593d0c4adb6d51a8f8cda5057d52e19156b8bfc",
+          "size": 50515440
         },
         "armeabi-v7a": {
-          "code": 1071001,
-          "url": "https://github.com/obiverse/obiverse.github.io/releases/download/beewallet-v1.7.0/beewallet-1.7.0-armeabi-v7a.apk",
-          "sha256": "2a2102ca38ff6763a23c360a7bf634b191cb7da306ce9cac010f0299c9e7f31b",
-          "size": 51512934
+          "code": 1071102,
+          "url": "https://github.com/obiverse/obiverse.github.io/releases/download/beewallet-v1.7.1/beewallet-1.7.1-armeabi-v7a.apk",
+          "sha256": "8a59513d7f458b46821c4380b6821bb1524575f73bb20e0c295254f0febd5dbe",
+          "size": 41912418
         }
       },
       "cert": "2cb297af5a7e36f25dc025d5fdad163d0ca9fadc773ef6346294a4a7878f7864",
-      "version": "1.7.0"
+      "version": "1.7.1"
     },
     {
       "id": "obiverse",
