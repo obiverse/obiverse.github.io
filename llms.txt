@@ -41,7 +41,7 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 - [Ngumba: Document Scanner & Invoice App](https://obiverse.github.io/ngumba.html): The business centre in your pocket. Scan a page and it comes out straight, clean and small enough to send. Write an invoice in a minute. Everything stays on your phone.
 - [oSalah: Prayer Times, Qibla & Quran](https://obiverse.github.io/osalah.html): Your complete Muslim daily companion. Prayer times, Qibla compass, Quran reader, dhikr counter, zakat calculator, and 99 Names of Allah. Offline. No ads.
 
-## The Letterverse: our free library (59 books)
+## The Letterverse: our free library (60 books)
 
 - [The Letterverse](https://obiverse.github.io/wasmverse/): a free library teaching technology, science, money and enterprise from first principles; reads offline
 - [The Letterverse llms.txt](https://obiverse.github.io/wasmverse/llms.txt): every book, by wing
@@ -64,6 +64,7 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 - [Learn Go from First Principles](https://obiverse.github.io/wasmverse/books/go.html): The elder of plain speech says little, and what little he says everyone remembers.
 - [Learn PostgreSQL from First Principles](https://obiverse.github.io/wasmverse/books/postgres.html): The most enduring asset of a serious application is not its code but its data.
 - [Learn Rust Macros from First Principles](https://obiverse.github.io/wasmverse/books/macros.html): Code that writes code, in the spirit of Euler, Plato, and Knuth. The Adinkra stamp carved once and pressed a thousand times; the griot's praise-formula; the blacksmith…
+- [How Chips and GPUs Are Made, from Sand to AI](https://obiverse.github.io/wasmverse/books/silicon.html): Everyone says chips are made from sand; almost no one can say how. From a grain of quartz to a single crystal, from light printed through a stencil to a billion…
 - [Learn Payload CMS from First Principles](https://obiverse.github.io/wasmverse/books/payload.html): Run a software shop on Payload the way agencies ran on WordPress and Django — but with far better margins.
 - [Learn Supabase & Full-Stack from First Principles](https://obiverse.github.io/wasmverse/books/supabase.html): Supabase is a baobab: one root — PostgreSQL — from which every branch a modern application needs grows as one living thing.
 - [Learn Compound AI & Startups from First Principles](https://obiverse.github.io/wasmverse/books/compound-ai.html): The age of AI belongs not to the largest mind but to the best-composed one.
