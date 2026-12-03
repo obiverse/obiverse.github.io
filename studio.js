@@ -163,16 +163,35 @@
   matchMedia('(min-width:901px)').addEventListener('change', function (m) { if (m.matches) set(false); to(current); });
 })();
 
-/* The live hero: three.js, only once the page has finished, and only where it costs the visitor nothing they'd miss. */
+/* The live layers: three.js, only once the page has finished, and only where it costs the visitor nothing they'd miss.
+   ambient: the grid floor and floating shapes behind each hero. devices: real screens we built, in 3D ([data-live3d]). */
 (function () {
-  var st = document.querySelector('[data-live3d]');
-  if (!st) return;
+  var hero = document.querySelector('.hero.night'), dev = document.querySelector('[data-live3d]');
+  if (!hero && !dev) return;
   var c = navigator.connection || {};
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g|3g/.test(c.effectiveType || '') ||
-      (navigator.deviceMemory && navigator.deviceMemory < 4)) return;   // the still picture says the same thing
-  function go() { import('/js/hero.js').then(function (m) { return m.default(st); }).catch(function () {}); }
+      (navigator.deviceMemory && navigator.deviceMemory < 4)) return;   // the still pictures say the same thing
+  function go() {
+    import('/js/scene.js').then(function (m) {
+      if (hero) m.ambient(hero);
+      if (dev) { if (!dev.classList.contains('hero-work')) dev.classList.add('dev'); return m.devices(dev); }
+    }).catch(function () {});
+  }
   function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(go, { timeout: 2500 }); }
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle);
+})();
+
+/* The hero picture leans toward the pointer */
+(function () {
+  var art = document.querySelector('.hero .art>.ill');
+  if (!art || !matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var h = art.closest('.hero');
+  h.addEventListener('pointermove', function (e) {
+    var r = h.getBoundingClientRect();
+    art.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2) + 'deg');
+    art.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -8).toFixed(2) + 'deg');
+  }, { passive: true });
+  h.addEventListener('pointerleave', function () { art.style.removeProperty('--rx'); art.style.removeProperty('--ry'); });
 })();
 
 /* WhatsApp, one tap from anywhere; the message says which page they were reading. */

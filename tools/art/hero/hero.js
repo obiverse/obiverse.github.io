@@ -17,6 +17,15 @@ const DEVICES = [
   { key: 'ngumba', kind: 'phone', src: '/art/work-phone-ngumba.webp', w: 0.84, at: [0.58, -0.4, 0.75], turn: -0.12, label: '.f3', pin: [-0.7, -0.56] },
   { key: 'shop', kind: 'phone', src: '/art/work-phone-shop.webp', w: 0.74, at: [1.42, -0.5, 1.25], turn: -0.28 },
 ];
+// any other page names its screens: data-live3d="web=/work-x.webp phone=/art/work-phone-x.webp"
+function layout(spec) {
+  if (!spec) return DEVICES;
+  const o = Object.fromEntries(spec.trim().split(/\s+/).map((kv) => kv.split('=')));
+  if (!o.web) return [{ key: 'phone', kind: 'phone', src: o.phone, w: 1.15, at: [0, -0.05, 0.3], turn: -0.18 }];
+  const out = [{ key: 'web', kind: 'web', src: o.web, w: 3.1, at: o.phone ? [-0.45, 0.2, -0.3] : [0, 0, 0], turn: 0.2 }];
+  if (o.phone) out.push({ key: 'phone', kind: 'phone', src: o.phone, w: 0.95, at: [1.45, -0.42, 0.9], turn: -0.24 });
+  return out;
+}
 const BAR = 0.075;          // browser title bar, as a share of the screen height
 const SPREAD = 1.6;         // seconds for the screens to part in depth
 
@@ -43,7 +52,8 @@ function canvasTex(w, h, draw) {
 
 export default async function hero(stage) {
   const poster = stage.querySelector('img');
-  const imgs = await Promise.all(DEVICES.map((d) => load(d.src)));
+  const LIST = layout(stage.dataset.live3d);
+  const imgs = await Promise.all(LIST.map((d) => load(d.src)));
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.5 : 2));
@@ -65,10 +75,10 @@ export default async function hero(stage) {
   const dark = () => document.documentElement.dataset.theme === 'dark';
 
   // shared pieces: the warm shell, the shadow under each screen, the sweep of light across the glass
-  const shell = new MeshStandardMaterial({ color: '#2a1c11', metalness: 0.55, roughness: 0.32 });
+  const shell = new MeshStandardMaterial({ color: '#1b2230', metalness: 0.6, roughness: 0.3 });
   const shadowTex = canvasTex(256, 128, (g, w, h) => {
     const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    r.addColorStop(0, 'rgba(70,38,10,.55)'); r.addColorStop(1, 'rgba(70,38,10,0)');
+    r.addColorStop(0, 'rgba(15,25,45,.5)'); r.addColorStop(1, 'rgba(15,25,45,0)');
     g.setTransform(1, 0, 0, 0.5, 0, h / 4); g.fillStyle = r; g.fillRect(0, 0, w, w);
   });
   const sweepTex = canvasTex(512, 512, (g, w, h) => {
@@ -77,7 +87,7 @@ export default async function hero(stage) {
     g.fillStyle = l; g.fillRect(0, 0, w, h);
   });
 
-  const devices = DEVICES.map((d, i) => {
+  const devices = LIST.map((d, i) => {
     const img = imgs[i], aspect = img.naturalHeight / img.naturalWidth;
     const web = d.kind === 'web';
     const sw = d.w, sh = web ? sw * aspect / (1 - BAR) : sw * aspect;   // screen size, bar included for browsers
@@ -93,7 +103,7 @@ export default async function hero(stage) {
     const tex = canvasTex(web ? 1024 : 512, Math.round((web ? 1024 : 512) * sh / sw), (c, w, h) => {
       if (web) {
         const b = Math.round(h * BAR);
-        c.fillStyle = '#3a291b'; c.fillRect(0, 0, w, b);
+        c.fillStyle = '#222a38'; c.fillRect(0, 0, w, b);
         ['#ec6a5e', '#f4bf4f', '#61c554'].forEach((f, k) => { c.fillStyle = f; c.beginPath(); c.arc(b * (0.7 + k * 0.55), b / 2, b * 0.16, 0, 7); c.fill(); });
         c.drawImage(img, 0, b, w, h - b);
       } else c.drawImage(img, 0, 0, w, h);
@@ -128,7 +138,7 @@ export default async function hero(stage) {
   function theme() {
     const d = dark();
     dustMat.blending = d ? AdditiveBlending : NormalBlending; dustMat.opacity = d ? 0.9 : 0.55; dustMat.needsUpdate = true;
-    shell.color.set(d ? '#2f2114' : '#2a1c11');
+    shell.color.set(d ? '#222b3b' : '#1b2230');
     for (const v of devices) v.shadow.material.opacity = d ? 0.9 : 0.6;
   }
   theme();

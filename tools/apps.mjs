@@ -217,7 +217,7 @@ ${t.nav}
       </div>
       <p class="facts" style="justify-content:flex-start">${t.facts}</p>
     </div>
-    <div class="art"><img class="ill" src="/art/apps-960.webp" srcset="/art/apps-480.webp 480w, /art/apps-960.webp 960w" sizes="(max-width:860px) 92vw, 460px" alt="${t.alt}" width="960" height="960" fetchpriority="high" decoding="async"></div>
+    <div class="art" data-live3d="phone=/art/work-phone-apps.webp"><img class="ill" src="/art/apps-960.webp" srcset="/art/apps-480.webp 480w, /art/apps-960.webp 960w" sizes="(max-width:860px) 92vw, 460px" alt="${t.alt}" width="960" height="960" fetchpriority="high" decoding="async"></div>
   </div>
 </section>
 
