@@ -6,6 +6,8 @@ import fs from 'node:fs';
 const base = (process.argv[2] || 'http://127.0.0.1:8766').replace(/\/$/, '');
 const PAGES = { '/': 'index.html', '/fr/': 'fr/index.html' };
 const css = fs.readFileSync('studio.css', 'utf8');
+// loading states are gone by the time coverage is measured, so they are kept by name
+const KEEP = /img\.(ld|in)\b|\.nprog|\[data-live3d\]/;
 const tab = await (await fetch('http://127.0.0.1:9333/json/new?about:blank', { method: 'PUT' })).json();
 const ws = new WebSocket(tab.webSocketDebuggerUrl); let id = 0; const pend = {}; const sheets = {};
 ws.onmessage = e => { const d = JSON.parse(e.data); if (d.id && pend[d.id]) return pend[d.id](d.result || d.error);
@@ -25,7 +27,7 @@ function walk(a, b, hit) {
     const open = css.indexOf('{', i), end = block(open), head = css.slice(i, open).trim();
     if (/^@(media|supports)/.test(head)) { const inner = walk(open + 1, end - 1, hit); if (inner) out += head + '{' + inner + '}'; }
     else if (head.startsWith('@')) out += css.slice(i, end);
-    else if (hit(i, end)) out += css.slice(i, end);
+    else if (hit(i, end) || KEEP.test(head)) out += css.slice(i, end);
     i = end;
   }
   return out;

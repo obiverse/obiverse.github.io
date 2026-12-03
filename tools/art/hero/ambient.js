@@ -2,21 +2,22 @@
 // It sits under the words (z-index -1), leans with the pointer, turns as you scroll, and stops when out of view.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, Group, Mesh, MeshPhysicalMaterial, TorusGeometry,
-  IcosahedronGeometry, SphereGeometry, CapsuleGeometry, PlaneGeometry, ShaderMaterial, Color, Fog,
+  IcosahedronGeometry, SphereGeometry, TorusKnotGeometry, CapsuleGeometry, PlaneGeometry, ShaderMaterial, Color, Fog,
   SRGBColorSpace, NeutralToneMapping, DirectionalLight, MathUtils,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const PAL = {
-  light: { fog: '#f5f8fc', line: '#0b1b33', lineA: 0.16, glow: '#d4922a', shapes: ['#e9a53c', '#ffffff', '#3d7bff', '#0b1b33', '#8a5cff', '#f5c46b'] },
-  dark: { fog: '#07111f', line: '#d4922a', lineA: 0.30, glow: '#3d7bff', shapes: ['#e3a548', '#1c3a66', '#3d7bff', '#f0e4cc', '#8a5cff', '#d4922a'] },
+  light: { fog: '#f5f8fc', line: '#0b1b33', lineA: 0.16, shapes: ['#ff9f1c', '#3d7bff', '#ff5d73', '#18c29c', '#8a5cff', '#ffd23f', '#ff7ab6', '#2ec5ff'] },
+  dark: { fog: '#07111f', line: '#d4922a', lineA: 0.30, shapes: ['#ffb238', '#4d8bff', '#ff6b81', '#22d3aa', '#9b6dff', '#ffd84d', '#ff8cc2', '#38d0ff'] },
 };
 
 // x, y, z, size, shape: all on the right, the side of the picture, so the words stay clear
 const SHAPES = [
-  [3.6, 1.5, -3, 0.62, 'torus'], [5.4, -0.4, -5, 0.8, 'box'], [2.4, -1.5, -1.2, 0.34, 'gem'],
-  [7.6, 3.6, -8, 0.55, 'sphere'], [6.4, 2.4, -7, 0.5, 'pill'], [4.8, -2.6, -4, 0.3, 'gem'], [1.6, 3.4, -7, 0.26, 'sphere'],
+  [3.9, 1.6, -3, 1.0, 'torus'], [6.2, -0.6, -5, 1.25, 'box'], [2.6, -1.7, -1.4, 0.55, 'gem'],
+  [8.2, 3.8, -8, 0.95, 'sphere'], [6.8, 2.6, -6, 0.8, 'pill'], [5.0, -2.9, -3.6, 0.5, 'gem'],
+  [1.9, 3.5, -7, 0.45, 'sphere'], [9.4, -2.4, -8, 1.0, 'knot'],
 ];
 
 const floorShader = {
@@ -58,12 +59,12 @@ export default function ambient(section) {
   const world = new Group(); scene.add(world);
   const geo = {
     torus: new TorusGeometry(1, 0.34, 32, 96), box: new RoundedBoxGeometry(1.4, 1.4, 1.4, 5, 0.28),
-    gem: new IcosahedronGeometry(1, 0), sphere: new SphereGeometry(1, 48, 32), pill: new CapsuleGeometry(0.5, 1, 12, 32),
+    gem: new IcosahedronGeometry(1, 0), sphere: new SphereGeometry(1, 48, 32), pill: new CapsuleGeometry(0.5, 1, 12, 32), knot: new TorusKnotGeometry(0.7, 0.24, 160, 24),
   };
   // on a phone the words fill the hero, so two small shapes keep to the top corners
-  const PHONE = [[1.7, 3.4, -4, 0.3, 'torus'], [-1.8, 3.9, -6, 0.26, 'gem']];
+  const PHONE = [[1.75, 3.4, -4, 0.48, 'torus'], [-1.9, 3.9, -6, 0.42, 'gem'], [2.1, 1.0, -7, 0.34, 'sphere']];
   const shapes = (small ? PHONE : SHAPES).map(([x, y, z, s, kind], i) => {
-    const m = new Mesh(geo[kind], new MeshPhysicalMaterial({ metalness: kind === 'gem' ? 0.2 : 0.35, roughness: kind === 'gem' ? 0.12 : 0.22, clearcoat: 1, clearcoatRoughness: 0.08, flatShading: kind === 'gem' }));
+    const m = new Mesh(geo[kind], new MeshPhysicalMaterial({ metalness: 0.15, roughness: kind === 'gem' ? 0.1 : 0.2, clearcoat: 1, clearcoatRoughness: 0.06, iridescence: 0.55, iridescenceIOR: 1.4, sheen: 0.4, flatShading: kind === 'gem' }));
     m.position.set(x, y, z); m.scale.setScalar(s);
     m.rotation.set(Math.random() * 3, Math.random() * 3, 0);
     world.add(m);

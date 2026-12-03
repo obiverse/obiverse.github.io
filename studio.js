@@ -172,13 +172,38 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g|3g/.test(c.effectiveType || '') ||
       (navigator.deviceMemory && navigator.deviceMemory < 4)) return;   // the still pictures say the same thing
   function go() {
+    if (dev) dev.classList.add('warming');   // a stage light under the picture while the 3D arrives
     import('/js/scene.js').then(function (m) {
       if (hero) m.ambient(hero);
       if (dev) { if (!dev.classList.contains('hero-work')) dev.classList.add('dev'); return m.devices(dev); }
-    }).catch(function () {});
+    }).catch(function () {}).then(function () { if (dev) dev.classList.remove('warming'); });
   }
   function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 600); })(go, { timeout: 2500 }); }
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle);
+})();
+
+/* Waiting, made pleasant: a picture still on its way shows a soft shimmer in its place, then fades in */
+(function () {
+  [].forEach.call(document.querySelectorAll('main img'), function (i) {
+    if ((i.complete && i.naturalWidth) || (i.getAttribute('width') || 0) < 96 || i.getAttribute('fetchpriority') === 'high') return;   // the hero picture paints at once
+    i.classList.add('ld');
+    function done() { i.classList.remove('ld'); i.classList.add('in'); }
+    i.addEventListener('load', done, { once: true }); i.addEventListener('error', function () { i.classList.remove('ld'); }, { once: true });
+  });
+})();
+
+/* Page to page: a thin bar of light runs along the top while the next page comes */
+(function () {
+  var bar = document.createElement('div'); bar.className = 'nprog'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search) || /\.(apk|pdf|zip|png|jpe?g|webp|json)$/i.test(u.pathname)) return;
+    bar.classList.remove('go'); void bar.offsetWidth; bar.classList.add('go');
+  });
+  addEventListener('pageshow', function () { bar.classList.remove('go'); });
 })();
 
 /* The hero picture leans toward the pointer */
