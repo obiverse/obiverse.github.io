@@ -34,7 +34,8 @@ const floorShader = {
     }`,
 };
 
-// opts (the Letterverse uses them): side 'left' mirrors the shapes to the left; colors replaces the palette.
+// opts (the Letterverse uses them): side 'left' mirrors the shapes to the left; colors replaces the palette;
+// shapes replaces the layout ([x, y, z, size, kind]); night: true keeps the dark look whatever the page's theme.
 // Light or dark is read from the page's own background, so any site's theme switch is followed.
 export default function ambient(section, opts = {}) {
   const flip = opts.side === 'left' ? -1 : 1;
@@ -67,7 +68,7 @@ export default function ambient(section, opts = {}) {
   };
   // on a phone the words fill the hero, so two small shapes keep to the top corners
   const PHONE = [[1.75, 3.4, -4, 0.48, 'torus'], [-1.9, 3.9, -6, 0.42, 'gem'], [-0.4, 4.5, -8, 0.32, 'sphere']];
-  const shapes = (small ? PHONE : SHAPES.filter(([x]) => flip > 0 || x > 2)).map(([x, y, z, s, kind], i) => {   // mirrored, the middle stays clear for the words
+  const shapes = (small ? PHONE : opts.shapes || SHAPES.filter(([x]) => flip > 0 || x > 2)).map(([x, y, z, s, kind], i) => {   // mirrored, the middle stays clear for the words
     const m = new Mesh(geo[kind], small
       ? new MeshStandardMaterial({ metalness: 0.2, roughness: kind === 'gem' ? 0.12 : 0.22, flatShading: kind === 'gem' })
       : new MeshPhysicalMaterial({ metalness: 0.15, roughness: kind === 'gem' ? 0.1 : 0.2, clearcoat: 1, clearcoatRoughness: 0.06, iridescence: 0.55, iridescenceIOR: 1.4, sheen: 0.4, flatShading: kind === 'gem' }));
@@ -79,9 +80,9 @@ export default function ambient(section, opts = {}) {
 
   function theme() {
     const bg = (getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
-    const dark = (0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]) / 255 < 0.4;
+    const dark = opts.night || (0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]) / 255 < 0.4;
     const p = dark ? PAL.dark : PAL.light, pal = opts.colors || p.shapes;
-    scene.fog.color.set(opts.colors ? `rgb(${bg[0]},${bg[1]},${bg[2]})` : p.fog);
+    scene.fog.color.set(opts.night ? '#06060e' : opts.colors ? `rgb(${bg[0]},${bg[1]},${bg[2]})` : p.fog);
     floor.material.uniforms.uLine.value.set(p.line); floor.material.uniforms.uA.value = p.lineA;
     shapes.forEach((o, i) => o.m.material.color.set(pal[i % pal.length]));
   }
