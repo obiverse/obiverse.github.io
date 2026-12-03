@@ -41,13 +41,14 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 - [Ngumba: Document Scanner & Invoice App](https://obiverse.github.io/ngumba.html): The business centre in your pocket. Scan a page and it comes out straight, clean and small enough to send. Write an invoice in a minute. Everything stays on your phone.
 - [oSalah: Prayer Times, Qibla & Quran](https://obiverse.github.io/osalah.html): Your complete Muslim daily companion. Prayer times, Qibla compass, Quran reader, dhikr counter, zakat calculator, and 99 Names of Allah. Offline. No ads.
 
-## The Letterverse: our free library (63 books)
+## The Letterverse: our free library (64 books)
 
 - [The Letterverse](https://obiverse.github.io/wasmverse/): a free library teaching technology, science, money and enterprise from first principles; reads offline
 - [The Letterverse llms.txt](https://obiverse.github.io/wasmverse/llms.txt): every book, by wing
 - [How to Work with Claude: From Beginner to Trusted Partner](https://obiverse.github.io/wasmverse/books/familiar.html): Everyone has talked to Claude; almost nobody works with it. What the model is and how it reads, the brief that gets the right thing first time, giving it eyes and…
 - [Claude Code from First Principles: Build a Software Factory](https://obiverse.github.io/wasmverse/books/factory.html): Claude Code is Claude with hands: it reads your files, runs your commands and changes your code. The people who use it well build a factory around it.
 - [Animation and Visual Work with Claude from First Principles](https://obiverse.github.io/wasmverse/books/picture.html): Claude does not paint pixels. It writes the picture as text and looks at the result, and that pair is the whole secret of visual work with it.
+- [Writing and Research with Claude from First Principles](https://obiverse.github.io/wasmverse/books/word.html): Claude is the scribe, the commentator in the margin, the corrector and the copyist; the author is you.
 - [Learn WebAssembly from First Principles](https://obiverse.github.io/wasmverse/books/wasm.html): From the humblest transistor to infinite fractals running in a browser sandbox.
 - [Learn Rust Programming from First Principles](https://obiverse.github.io/wasmverse/books/rust.html): Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has…
 - [Learn Progressive Web Apps from First Principles](https://obiverse.github.io/wasmverse/books/pwa.html): From the humblest HTTP request to the service worker's interception, from the manifest's declaration to the cache's sovereignty.

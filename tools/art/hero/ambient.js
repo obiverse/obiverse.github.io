@@ -1,7 +1,7 @@
 // The live layer behind every hero: a grid floor that runs toward you, and glossy shapes floating in soft light.
 // It sits under the words (z-index -1), leans with the pointer, turns as you scroll, and stops when out of view.
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, Group, Mesh, MeshPhysicalMaterial, TorusGeometry,
+  WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, TorusGeometry,
   IcosahedronGeometry, SphereGeometry, TorusKnotGeometry, CapsuleGeometry, PlaneGeometry, ShaderMaterial, Color, Fog,
   SRGBColorSpace, NeutralToneMapping, DirectionalLight, MathUtils,
 } from 'three';
@@ -34,10 +34,14 @@ const floorShader = {
     }`,
 };
 
-export default function ambient(section) {
+// opts (the Letterverse uses them): side 'left' mirrors the shapes to the left; colors replaces the palette.
+// Light or dark is read from the page's own background, so any site's theme switch is followed.
+export default function ambient(section, opts = {}) {
+  const flip = opts.side === 'left' ? -1 : 1;
+  // a phone: sharp (2x, no blur) but light: fewer shapes, simpler gloss, fewer polygons, 30 frames a second
   const small = innerWidth < 700;
   const renderer = new WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1 : 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.5));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
   const canvas = renderer.domElement;
@@ -58,30 +62,38 @@ export default function ambient(section) {
 
   const world = new Group(); scene.add(world);
   const geo = {
-    torus: new TorusGeometry(1, 0.34, 32, 96), box: new RoundedBoxGeometry(1.4, 1.4, 1.4, 5, 0.28),
-    gem: new IcosahedronGeometry(1, 0), sphere: new SphereGeometry(1, 48, 32), pill: new CapsuleGeometry(0.5, 1, 12, 32), knot: new TorusKnotGeometry(0.7, 0.24, 160, 24),
+    torus: new TorusGeometry(1, 0.34, small ? 20 : 32, small ? 56 : 96), box: new RoundedBoxGeometry(1.4, 1.4, 1.4, small ? 3 : 5, 0.28),
+    gem: new IcosahedronGeometry(1, 0), sphere: new SphereGeometry(1, small ? 28 : 48, small ? 18 : 32), pill: new CapsuleGeometry(0.5, 1, 12, 32), knot: new TorusKnotGeometry(0.7, 0.24, 160, 24),
   };
   // on a phone the words fill the hero, so two small shapes keep to the top corners
-  const PHONE = [[1.75, 3.4, -4, 0.48, 'torus'], [-1.9, 3.9, -6, 0.42, 'gem'], [2.1, 1.0, -7, 0.34, 'sphere']];
-  const shapes = (small ? PHONE : SHAPES).map(([x, y, z, s, kind], i) => {
-    const m = new Mesh(geo[kind], new MeshPhysicalMaterial({ metalness: 0.15, roughness: kind === 'gem' ? 0.1 : 0.2, clearcoat: 1, clearcoatRoughness: 0.06, iridescence: 0.55, iridescenceIOR: 1.4, sheen: 0.4, flatShading: kind === 'gem' }));
-    m.position.set(x, y, z); m.scale.setScalar(s);
+  const PHONE = [[1.75, 3.4, -4, 0.48, 'torus'], [-1.9, 3.9, -6, 0.42, 'gem'], [-0.4, 4.5, -8, 0.32, 'sphere']];
+  const shapes = (small ? PHONE : SHAPES.filter(([x]) => flip > 0 || x > 2)).map(([x, y, z, s, kind], i) => {   // mirrored, the middle stays clear for the words
+    const m = new Mesh(geo[kind], small
+      ? new MeshStandardMaterial({ metalness: 0.2, roughness: kind === 'gem' ? 0.12 : 0.22, flatShading: kind === 'gem' })
+      : new MeshPhysicalMaterial({ metalness: 0.15, roughness: kind === 'gem' ? 0.1 : 0.2, clearcoat: 1, clearcoatRoughness: 0.06, iridescence: 0.55, iridescenceIOR: 1.4, sheen: 0.4, flatShading: kind === 'gem' }));
+    m.position.set(x * flip, y, z); m.scale.setScalar(s);
     m.rotation.set(Math.random() * 3, Math.random() * 3, 0);
     world.add(m);
     return { m, y: m.position.y, spin: 0.08 + (i % 3) * 0.05, ph: i * 1.3 };
   });
 
   function theme() {
-    const p = document.documentElement.dataset.theme === 'dark' ? PAL.dark : PAL.light;
-    scene.fog.color.set(p.fog);
+    const bg = (getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
+    const dark = (0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]) / 255 < 0.4;
+    const p = dark ? PAL.dark : PAL.light, pal = opts.colors || p.shapes;
+    scene.fog.color.set(opts.colors ? `rgb(${bg[0]},${bg[1]},${bg[2]})` : p.fog);
     floor.material.uniforms.uLine.value.set(p.line); floor.material.uniforms.uA.value = p.lineA;
-    shapes.forEach((o, i) => o.m.material.color.set(p.shapes[i % p.shapes.length]));
+    shapes.forEach((o, i) => o.m.material.color.set(pal[i % pal.length]));
   }
   theme();
-  new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const mo = new MutationObserver(() => requestAnimationFrame(theme));
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+  mo.observe(document.body, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
 
+  let top = 0;   // where the hero starts on the page, measured on resize, not every frame
   function size() {
     const w = section.clientWidth, h = section.clientHeight;
+    top = section.getBoundingClientRect().top + scrollY;
     cam.aspect = w / h; cam.updateProjectionMatrix(); renderer.setSize(w, h, false);
   }
   size(); new ResizeObserver(size).observe(section);
@@ -91,7 +103,7 @@ export default function ambient(section) {
 
   const t0 = performance.now();
   function frame(now) {
-    const t = (now - t0) / 1000, sc = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / section.clientHeight));
+    const t = (now - t0) / 1000, sc = Math.min(1, Math.max(0, (scrollY - top) / section.clientHeight));
     floor.material.uniforms.uT.value = t * 0.6;
     for (const o of shapes) {
       o.m.rotation.x += o.spin * 0.01; o.m.rotation.y += o.spin * 0.014;
@@ -105,7 +117,8 @@ export default function ambient(section) {
   }
 
   let on = false, raf = 0, seen = false;
-  const loop = (now) => { frame(now); raf = requestAnimationFrame(loop); };
+  let last = 0;
+  const loop = (now) => { if (!small || now - last > 30) { last = now; frame(now); } raf = requestAnimationFrame(loop); };
   const play = (yes) => { if (yes && !on) { on = true; raf = requestAnimationFrame(loop); } else if (!yes && on) { on = false; cancelAnimationFrame(raf); } };
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(seen && !document.hidden); }).observe(section);
   document.addEventListener('visibilitychange', () => play(seen && !document.hidden));

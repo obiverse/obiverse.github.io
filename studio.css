@@ -1030,3 +1030,7 @@ img.in{animation:imgin .6s cubic-bezier(.2,.8,.2,1)}
 [data-live3d].warming::before{opacity:1;animation:stage 1.6s ease-in-out infinite}
 @keyframes stage{50%{transform:scaleX(1.12);opacity:.55}}
 @media(prefers-reduced-motion:reduce){img.ld,.nprog.go,[data-live3d].warming::before{animation:none}}
+
+/* Touch screens: no film grain and no frosted glass over a moving canvas, so scrolling stays smooth */
+@media(hover:none),(max-width:900px){body::after{display:none}header{backdrop-filter:none;-webkit-backdrop-filter:none}
+  :root:not([data-theme="dark"]) header{background:rgba(255,255,255,.96)}:root[data-theme="dark"] header,:root[data-theme="dark"] body:has(main>.night:first-child) header{background:rgba(7,17,31,.96)}}

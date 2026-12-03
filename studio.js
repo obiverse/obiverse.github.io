@@ -167,6 +167,7 @@
    ambient: the grid floor and floating shapes behind each hero. devices: real screens we built, in 3D ([data-live3d]). */
 (function () {
   var hero = document.querySelector('.hero.night'), dev = document.querySelector('[data-live3d]');
+  if (innerWidth < 900) dev = null;   // phones: one light scene (the backdrop); the screens stay a sharp still picture
   if (!hero && !dev) return;
   var c = navigator.connection || {};
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g|3g/.test(c.effectiveType || '') ||
