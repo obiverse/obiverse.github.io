@@ -1,7 +1,7 @@
 {
   "/beewallet.html": {
-    "hash": "fd841f33d68e1635",
-    "lastmod": "2026-12-03"
+    "hash": "ad217c5202c8a52d",
+    "lastmod": "2026-12-06"
   },
   "/apps/": {
     "hash": "65f7552fe5cbf2b9",
@@ -111,6 +111,10 @@
     "hash": "dbf02f4c8b7df5a5",
     "lastmod": "2026-12-03"
   },
+  "/beewallet-privacy.html": {
+    "hash": "4e59e0ecfdb9884f",
+    "lastmod": "2026-12-06"
+  },
   "/ngumba-privacy.html": {
     "hash": "5ccbcc0cf414d036",
     "lastmod": "2026-11-30"
@@ -140,8 +144,12 @@
     "lastmod": "2026-12-03"
   },
   "/fr/beewallet.html": {
-    "hash": "493440efec8f86b5",
-    "lastmod": "2026-12-03"
+    "hash": "e770b6cb259b7959",
+    "lastmod": "2026-12-06"
+  },
+  "/fr/beewallet-privacy.html": {
+    "hash": "70309f1ebc1b7730",
+    "lastmod": "2026-12-06"
   },
   "/fr/flowledger.html": {
     "hash": "b39a435925ff3821",

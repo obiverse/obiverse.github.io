@@ -41,7 +41,7 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 - [Ngumba: Document Scanner & Invoice App](https://obiverse.github.io/ngumba.html): The business centre in your pocket. Scan a page and it comes out straight, clean and small enough to send. Write an invoice in a minute. Everything stays on your phone.
 - [oSalah: Prayer Times, Qibla & Quran](https://obiverse.github.io/osalah.html): Your complete Muslim daily companion. Prayer times, Qibla compass, Quran reader, dhikr counter, zakat calculator, and 99 Names of Allah. Offline. No ads.
 
-## The Letterverse: our free library (65 books)
+## The Letterverse: our free library (66 books)
 
 - [The Letterverse](https://obiverse.github.io/wasmverse/): a free library teaching technology, science, money and enterprise from first principles; reads offline
 - [The Letterverse llms.txt](https://obiverse.github.io/wasmverse/llms.txt): every book, by wing
@@ -50,6 +50,7 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 - [Animation and Visual Work with Claude from First Principles](https://obiverse.github.io/wasmverse/books/picture.html): Claude does not paint pixels. It writes the picture as text and looks at the result, and that pair is the whole secret of visual work with it.
 - [Writing and Research with Claude from First Principles](https://obiverse.github.io/wasmverse/books/word.html): Claude is the scribe, the commentator in the margin, the corrector and the copyist; the author is you.
 - [Run a One-Person Business with Claude from First Principles](https://obiverse.github.io/wasmverse/books/business.html): One principal who decides and signs; Claude as the clerks, agents, correspondent and crier of a merchant house.
+- [Build Products on the Claude API from First Principles](https://obiverse.github.io/wasmverse/books/archmage.html): The master caster and the molten metal: building products on the Claude API as the bronze-casters' guild of Benin built for the court.
 - [Learn WebAssembly from First Principles](https://obiverse.github.io/wasmverse/books/wasm.html): From the humblest transistor to infinite fractals running in a browser sandbox.
 - [Learn Rust Programming from First Principles](https://obiverse.github.io/wasmverse/books/rust.html): Why every value must have an owner, why references must not outlive their referents, and how a compiler can prove the absence of an entire class of bugs that has…
 - [Learn Progressive Web Apps from First Principles](https://obiverse.github.io/wasmverse/books/pwa.html): From the humblest HTTP request to the service worker's interception, from the manifest's declaration to the cache's sovereignty.
@@ -117,6 +118,7 @@ Websites we built that are live: ogaplastic.com (a water tank manufacturer in Ni
 - [oSalah Support](https://obiverse.github.io/osalah-support.html): Get help with oSalah: prayer times, Qibla compass, Quran reader, dhikr counter and more. Answers to common questions and how to contact us.
 - [Privacy Policy](https://obiverse.github.io/privacy.html): How OBIVERSE protects your data: your keys, your data, your rules. What the Obiverse app stores, where it lives, and what never leaves your device.
 - [Terms of Service](https://obiverse.github.io/terms.html): The terms of service for the OBIVERSE platform and the Obiverse app. Sovereign computing: you hold your keys, and with them the responsibility.
+- [BeeWallet Privacy Policy](https://obiverse.github.io/beewallet-privacy.html): BeeWallet keeps your keys, recovery phrase and PIN on your phone. We run no account system and hold none of your money. Here is exactly what leaves the phone, and why.
 - [Ngumba Privacy Policy](https://obiverse.github.io/ngumba-privacy.html): Ngumba collects nothing. Your documents stay on your phone. There is no account and no server, so there is nothing of yours for anyone to hold.
 - [Ngumba Terms of Use](https://obiverse.github.io/ngumba-terms.html): The terms for using Ngumba, the offline scanner and invoice app. It is free, there is no account, and the documents you make are yours.
 - [oSalah Privacy Policy](https://obiverse.github.io/osalah-privacy.html): oSalah privacy policy. Your data stays on your device: no account, no tracking, no ads. Location is used only to work out prayer times and the Qibla.

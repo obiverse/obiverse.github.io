@@ -27,6 +27,14 @@
   "imageAlt": "L’icône BeeWallet"
  },
  {
+  "path": "/fr/beewallet-privacy.html",
+  "en": "/beewallet-privacy.html",
+  "query": "beewallet politique de confidentialité",
+  "title": "Politique de confidentialité de BeeWallet",
+  "description": "BeeWallet garde vos clés, votre phrase de récupération et votre PIN sur votre téléphone. Pas de compte, jamais votre argent. Voici ce qui en sort, et pourquoi.",
+  "imageAlt": "L’icône BeeWallet"
+ },
+ {
   "path": "/fr/flowledger.html",
   "en": "/flowledger.html",
   "query": "logiciel de gestion de stock, ventes et créances Nigeria",

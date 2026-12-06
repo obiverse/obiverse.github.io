@@ -390,6 +390,11 @@ const site = {
       entities: ['ngumba'], crumbs: [home, { name: 'Ngumba' }], lastmod: '2026-08-19', ...IMG,
     },
     {
+      path: '/beewallet-privacy.html', query: 'beewallet privacy policy', title: 'BeeWallet Privacy Policy',
+      description: 'BeeWallet keeps your keys, recovery phrase and PIN on your phone. We run no account system and hold none of your money. Here is exactly what leaves the phone, and why.',
+      entities: ['beewallet'], crumbs: [home, { name: 'BeeWallet', path: '/beewallet.html' }, { name: 'Privacy' }], lastmod: '2026-12-06', ...BEE,
+    },
+    {
       path: '/ngumba-privacy.html', query: 'ngumba privacy policy', title: 'Ngumba Privacy Policy',
       description: 'Ngumba collects nothing. Your documents stay on your phone. There is no account and no server, so there is nothing of yours for anyone to hold.',
       entities: ['ngumba'], crumbs: [home, { name: 'Ngumba', path: '/ngumba.html' }, { name: 'Privacy' }], lastmod: '2026-08-21', ...IMG,
@@ -445,7 +450,7 @@ const site = {
         { url: 'https://obiverse.github.io/wasmverse/llms.txt', title: 'The Letterverse llms.txt', note: 'every book, by wing' },
         ...LETTERVERSE_BOOKS,
       ] },
-      { title: 'Support and policies', links: ['/support.html', '/osalah-support.html', '/privacy.html', '/terms.html', '/ngumba-privacy.html', '/ngumba-terms.html', '/osalah-privacy.html'] },
+      { title: 'Support and policies', links: ['/support.html', '/osalah-support.html', '/privacy.html', '/terms.html', '/beewallet-privacy.html', '/ngumba-privacy.html', '/ngumba-terms.html', '/osalah-privacy.html'] },
     ],
   },
 };
